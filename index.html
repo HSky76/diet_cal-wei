@@ -15,14 +15,18 @@
       theme: {
         extend: {
           colors: {
-            espresso: '#3B2B1E',
-            cream: '#FAF6F0',
-            terracotta: '#B85A1E',
-            terracottaDark: '#9A4815',
-            sandCard: '#EFE8DC',
-            sandBorder: '#D6CBB8',
+            espresso: '#3B2818',
+            cream: '#F7F3EB',
+            cardBg: '#FFFDF9',
+            sandCard: '#F3ECE0',
+            sandHover: '#EAE0D0',
+            sandBorder: '#DFD4C2',
+            terracotta: '#B85D19',
+            terracottaDark: '#9A4B11',
             warmText: '#2D2118',
-            mutedText: '#756556',
+            mutedText: '#786859',
+            goldHighlight: '#FEF6D8',
+            goldBorder: '#C9B882',
           },
           fontFamily: {
             sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
@@ -33,25 +37,26 @@
   </script>
   <style>
     body {
-      background-color: #FAF6F0;
+      background-color: #F7F3EB;
       color: #2D2118;
       -webkit-tap-highlight-color: transparent;
     }
-    /* 커스텀 스크롤바 */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #FAF6F0;
+      background: #F7F3EB;
     }
     ::-webkit-scrollbar-thumb {
       background: #D6CBB8;
       border-radius: 9999px;
     }
-    /* 프로그레스 바 부드러운 전환 */
     .progress-fill {
-      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
   </style>
 </head>
@@ -59,557 +64,1115 @@
 
   <!-- 상단 짙은 에스프레소 브라운 헤더 -->
   <header class="bg-espresso text-cream shadow-md sticky top-0 z-30">
-    <div class="max-w-3xl mx-auto px-4 py-4 flex items-center gap-3.5">
-      <!-- 하트 펄스 아이콘 박스 -->
-      <div class="w-11 h-11 rounded-2xl bg-[#4E3B2B] border border-[#68503C] flex items-center justify-center shrink-0 shadow-inner">
-        <svg class="w-6 h-6 text-[#F4C44E]" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" opacity="0.25"/>
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="1.8"/>
-          <polyline points="6.5 11.5 9.5 11.5 11 8.5 13 14.5 14.5 11.5 17.5 11.5" fill="none" stroke="#3B2B1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div class="min-w-0 flex-1">
-        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white truncate">스마트 식단 &amp; 단식 트래커</h1>
-        <p class="text-xs sm:text-sm text-[#D6C7B6] truncate mt-0.5">가족 건강 · 칼로리 계산 · 간헐적 단식 · 체중 목표 관리</p>
-      </div>
-    </div>
-  </header>
-
-  <!-- 프라이버시 보호형 사용자 선택 바 -->
-  <section class="bg-cream border-b border-sandBorder/80 sticky top-[76px] z-20">
-    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <!-- 드롭다운 컨테이너 -->
-      <div class="relative" id="userDropdownContainer">
-        <button
-          id="userSelectorBtn"
-          type="button"
-          onclick="toggleUserDropdown()"
-          aria-expanded="false"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm shadow-sm transition active:scale-95 focus:outline-none focus:ring-2 focus:ring-terracotta/50"
-        >
-          <!-- 사용자 아이콘 -->
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#4E3825] border border-[#6B4F37] flex items-center justify-center shrink-0 shadow-inner">
+          <svg class="w-6 h-6 text-[#F4C44E]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" opacity="0.25"/>
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <polyline points="6.5 11.5 9.5 11.5 11 8.5 13 14.5 14.5 11.5 17.5 11.5" fill="none" stroke="#3B2818" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span id="selectedUserInitial">사용자 선택</span>
-          <!-- 화살표 아이콘 -->
-          <svg id="dropdownChevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-          </svg>
-        </button>
-
-        <!-- 펼쳐지는 다른 사용자 선택 메뉴 (평상시 숨김) -->
-        <div
-          id="userDropdownMenu"
-          class="hidden absolute left-0 mt-2 w-48 rounded-2xl bg-white border border-sandBorder shadow-xl py-2 z-40"
-        >
-          <div class="px-3.5 py-1.5 text-[11px] font-medium text-mutedText border-b border-sandBorder/50">
-            프로필 전환 (체중 비공개)
-          </div>
-          <div id="userOptionList" class="py-1 flex flex-col gap-1 px-2">
-            <!-- JS에서 동적으로 본인 외 사용자 버튼 렌더링 -->
-          </div>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-xl font-bold tracking-tight text-white truncate">스마트 식단 &amp; 단식 트래커</h1>
+          <p class="text-[11px] sm:text-xs text-[#D6C7B6] truncate mt-0.5">가족 건강 · 칼로리 계산 · 간헐적 단식 · 체중 목표 관리</p>
         </div>
       </div>
 
-      <!-- 우측 잠금(화면 가리기) 버튼 & 오늘 날짜 -->
-      <div class="flex items-center gap-2">
-        <span id="todayDateLabel" class="hidden sm:inline-block text-xs font-medium text-mutedText bg-sandCard px-3 py-1.5 rounded-full border border-sandBorder"></span>
+      <!-- 우측 프로필 설정 & 잠금 버튼 -->
+      <div id="headerActionGroup" class="hidden flex items-center gap-2 shrink-0">
         <button
-          id="lockPrivacyBtn"
+          type="button"
+          onclick="openProfileModal()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#4E3825] hover:bg-[#5E4530] text-cream border border-[#6B4F37] text-xs font-medium transition active:scale-95"
+          title="신장·나이·성별(BMR) 설정"
+        >
+          <svg class="w-3.5 h-3.5 text-[#F4C44E]" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M7.84 1.804A1 1 0 018.82 1h2.36a1 1 0 01.98.804l.331 1.652a6.993 6.993 0 011.929 1.115l1.598-.54a1 1 0 011.186.447l1.18 2.044a1 1 0 01-.205 1.251l-1.267 1.113a7.047 7.047 0 010 2.228l1.267 1.113a1 1 0 01.206 1.25l-1.18 2.045a1 1 0 01-1.187.447l-1.598-.54a6.993 6.993 0 01-1.929 1.115l-.33 1.652a1 1 0 01-.98.804H8.82a1 1 0 01-.98-.804l-.331-1.652a6.993 6.993 0 01-1.929-1.115l-1.598.54a1 1 0 01-1.186-.447l-1.18-2.044a1 1 0 01.205-1.251l1.267-1.114a7.05 7.05 0 010-2.227L1.821 7.773a1 1 0 01-.206-1.25l1.18-2.045a1 1 0 011.187-.447l1.598.54A6.993 6.993 0 017.51 3.456l.33-1.652zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+          </svg>
+          <span class="hidden sm:inline">신체/BMR 설정</span>
+          <span class="sm:hidden">설정</span>
+        </button>
+        <button
           type="button"
           onclick="lockProfile()"
-          title="화면 잠금 (개인 기록 숨기기)"
-          class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-sandCard hover:bg-[#E4DAC8] text-warmText border border-sandBorder text-xs font-semibold transition active:scale-95"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#B85D19] hover:bg-[#9A4B11] text-white text-xs font-semibold transition shadow-sm active:scale-95"
+          title="개인 화면 잠금"
         >
-          <svg class="w-3.5 h-3.5 text-terracotta" viewBox="0 0 20 20" fill="currentColor">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd" />
           </svg>
           <span>잠금</span>
         </button>
       </div>
     </div>
+  </header>
+
+  <!-- 프라이버시 보호형 사용자 선택 & 메인 탭 네비게이션 바 -->
+  <section class="bg-cream border-b border-sandBorder sticky top-[68px] sm:top-[72px] z-20">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- 프라이버시 보호 드롭다운 (선택된 본인 이니셜만 노출, 체중 미표시) -->
+      <div class="relative" id="userDropdownContainer">
+        <button
+          id="userSelectorBtn"
+          type="button"
+          onclick="toggleUserDropdown()"
+          aria-expanded="false"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm shadow-sm transition active:scale-95 focus:outline-none"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+          <span id="selectedUserInitial">사용자 선택</span>
+          <svg id="dropdownChevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+
+        <!-- 다른 가족 전환 드롭다운 메뉴 -->
+        <div
+          id="userDropdownMenu"
+          class="hidden absolute left-0 mt-2 w-48 rounded-2xl bg-cardBg border border-sandBorder shadow-xl py-2 z-40"
+        >
+          <div class="px-3.5 py-1.5 text-[11px] font-medium text-mutedText border-b border-sandBorder/60">
+            프로필 전환 (체중 비공개)
+          </div>
+          <div id="userOptionList" class="py-1 flex flex-col gap-1 px-2"></div>
+        </div>
+      </div>
+
+      <!-- 3개 메인 탭 버튼 (사용자 선택 시 활성화) -->
+      <nav id="mainTabNav" class="hidden flex items-center gap-1.5 bg-sandCard p-1 rounded-2xl border border-sandBorder overflow-x-auto max-w-full">
+        <button
+          type="button"
+          onclick="switchTab('tab1')"
+          data-tab="tab1"
+          class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition"
+        >
+          🍽️ 식단 &amp; 단식
+        </button>
+        <button
+          type="button"
+          onclick="switchTab('tab2')"
+          data-tab="tab2"
+          class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition"
+        >
+          ⚖️ 체중 &amp; 7일 수지
+        </button>
+        <button
+          type="button"
+          onclick="switchTab('tab3')"
+          data-tab="tab3"
+          class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition"
+        >
+          📅 주간 · 월간 식단
+        </button>
+      </nav>
+    </div>
   </section>
 
-  <!-- 토스트 알림 메시지 영역 (alert 대체) -->
+  <!-- 토스트 알림 컨테이너 -->
   <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-sm px-4"></div>
 
   <!-- 메인 콘텐츠 영역 -->
-  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
 
-    <!-- 1. 잠금 / 첫 접속 안내 화면 (사용자 미선택 시) -->
-    <div id="lockedScreen" class="bg-sandCard/80 border border-sandBorder rounded-3xl p-8 sm:p-10 text-center shadow-sm mt-4">
-      <div class="w-16 h-16 rounded-full bg-cream border border-sandBorder mx-auto flex items-center justify-center mb-4 shadow-sm">
+    <!-- 0. 잠금 / 첫 접속 안내 화면 -->
+    <div id="lockedScreen" class="bg-cardBg border border-sandBorder rounded-3xl p-8 sm:p-12 text-center shadow-sm mt-4 max-w-xl mx-auto">
+      <div class="w-16 h-16 rounded-full bg-sandCard border border-sandBorder mx-auto flex items-center justify-center mb-4">
         <svg class="w-8 h-8 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
         </svg>
       </div>
       <h2 class="text-xl font-bold text-warmText mb-2">개인 건강 기록 보호 모드</h2>
-      <p class="text-sm text-mutedText max-w-md mx-auto leading-relaxed mb-6">
-        가족 간 프라이버시 보호를 위해 체중과 식단 기록이 숨겨져 있습니다.<br />
-        본인의 이니셜을 선택하여 개인 대시보드를 열어주세요.
+      <p class="text-sm text-mutedText leading-relaxed mb-6">
+        가족 간 프라이버시를 위해 체중과 식단 기록이 숨겨져 있습니다.<br />
+        본인의 이니셜을 선택하면 기기에 기억되어 다음 접속 시 자동으로 열립니다.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-3">
-        <button type="button" onclick="selectUser('PHC')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cream hover:bg-terracotta hover:text-white text-warmText border border-sandBorder font-semibold text-sm transition shadow-sm active:scale-95">
+        <button type="button" onclick="selectUser('PHC')" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-sandCard hover:bg-terracotta hover:text-white text-warmText border border-sandBorder font-semibold text-sm transition shadow-sm active:scale-95">
           <span>👤 PHC</span>
         </button>
-        <button type="button" onclick="selectUser('OHJ')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cream hover:bg-terracotta hover:text-white text-warmText border border-sandBorder font-semibold text-sm transition shadow-sm active:scale-95">
+        <button type="button" onclick="selectUser('OHJ')" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-sandCard hover:bg-terracotta hover:text-white text-warmText border border-sandBorder font-semibold text-sm transition shadow-sm active:scale-95">
           <span>👤 OHJ</span>
         </button>
-        <button type="button" onclick="selectUser('PJH')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cream hover:bg-terracotta hover:text-white text-warmText border border-sandBorder font-semibold text-sm transition shadow-sm active:scale-95">
+        <button type="button" onclick="selectUser('PJH')" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-sandCard hover:bg-terracotta hover:text-white text-warmText border border-sandBorder font-semibold text-sm transition shadow-sm active:scale-95">
           <span>👤 PJH</span>
         </button>
       </div>
     </div>
 
-    <!-- 2. 선택된 사용자 전용 대시보드 -->
-    <div id="dashboardContent" class="hidden space-y-6">
+    <!-- ===================================================================== -->
+    <!-- 대시보드 컨테이너 (사용자 선택 시 표시) -->
+    <!-- ===================================================================== -->
+    <div id="dashboardContent" class="hidden">
 
-      <!-- 상단 요약 배너 -->
-      <div class="bg-sandCard border border-sandBorder rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <span class="inline-block text-xs font-semibold text-terracotta bg-cream px-2.5 py-1 rounded-full border border-sandBorder mb-1.5">
-            개인 전용 대시보드
-          </span>
-          <h2 class="text-lg sm:text-xl font-bold text-warmText">
-            <span id="dashboardUserGreeting" class="text-terracotta"></span>님의 오늘 건강 관리
-          </h2>
-        </div>
-        <div class="flex items-center gap-2 text-xs text-mutedText bg-cream px-3.5 py-2 rounded-2xl border border-sandBorder">
-          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-          <span>상단 바에 체중 비공개 적용됨</span>
-        </div>
-      </div>
+      <!-- =================================================================== -->
+      <!-- TAB 1: 식단 & 단식 (내장 한국 음식 칼로리 DB 포함) -->
+      <!-- =================================================================== -->
+      <div id="tab1View" class="space-y-6">
 
-      <!-- 카드 1: 간헐적 단식 트래커 -->
-      <section class="bg-white border border-sandBorder rounded-3xl p-5 sm:p-6 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <!-- 선택된 날짜 표시 및 변경 바 (탭 3 '수정' 연동) -->
+        <div class="bg-cardBg border border-sandBorder rounded-3xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-sandCard border border-sandBorder flex items-center justify-center text-terracotta">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-            </div>
-            <div>
-              <h3 class="text-base sm:text-lg font-bold text-warmText">간헐적 단식 트래커</h3>
-              <p class="text-xs text-mutedText">목표 단식 시간을 선택하고 타이머를 시작하세요</p>
+            <span class="px-2.5 py-1 rounded-full bg-terracotta/10 text-terracotta text-xs font-bold border border-terracotta/20">
+              <span id="tab1UserBadge"></span>님 기록
+            </span>
+            <div class="flex items-center gap-2">
+              <label for="activeDietDateInput" class="text-xs font-semibold text-mutedText">기록 날짜:</label>
+              <input
+                type="date"
+                id="activeDietDateInput"
+                onchange="changeActiveDietDate(this.value)"
+                class="px-3 py-1.5 rounded-xl bg-sandCard border border-sandBorder text-xs sm:text-sm font-bold text-warmText focus:outline-none focus:border-terracotta"
+              />
             </div>
           </div>
-
-          <!-- 단식 플랜 선택 버튼 그룹 -->
-          <div class="flex flex-wrap items-center gap-1.5 bg-cream p-1 rounded-2xl border border-sandBorder" id="fastingPlanGroup">
-            <button type="button" onclick="setFastingPlan(16)" data-plan="16" class="plan-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">16:8</button>
-            <button type="button" onclick="setFastingPlan(18)" data-plan="18" class="plan-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">18:6</button>
-            <button type="button" onclick="setFastingPlan(20)" data-plan="20" class="plan-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">20:4</button>
-            <button type="button" onclick="openCustomPlanInput()" data-plan="custom" class="plan-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">지정</button>
-          </div>
-        </div>
-
-        <!-- 사용자 지정 단식 시간 입력 영역 -->
-        <div id="customPlanBox" class="hidden mb-4 p-3.5 rounded-2xl bg-sandCard/60 border border-sandBorder flex flex-wrap items-center justify-between gap-2">
-          <label for="customHoursInput" class="text-xs font-semibold text-warmText">목표 단식 시간 (1~72시간):</label>
           <div class="flex items-center gap-2">
-            <input type="number" id="customHoursInput" min="1" max="72" placeholder="예: 14" class="w-24 px-3 py-1.5 rounded-xl bg-white border border-sandBorder text-sm focus:outline-none focus:border-terracotta" />
-            <button type="button" onclick="applyCustomFastingPlan()" class="px-3.5 py-1.5 rounded-xl bg-terracotta text-white text-xs font-semibold hover:bg-terracottaDark transition">적용</button>
+            <button
+              id="backToTodayBtn"
+              type="button"
+              onclick="resetDietDateToToday()"
+              class="hidden px-3 py-1.5 rounded-full bg-espresso text-white text-xs font-semibold hover:bg-[#2A1E15] transition"
+            >
+              오늘로 돌아가기
+            </button>
+            <button
+              type="button"
+              onclick="toggleFastingAchievedForActiveDate()"
+              id="fastingAchievedBadgeBtn"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-semibold transition active:scale-95"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              <span id="fastingAchievedBtnText">단식 목표 달성 표시</span>
+            </button>
           </div>
         </div>
 
-        <!-- 타이머 메인 디스플레이 -->
-        <div class="bg-cream border border-sandBorder rounded-2xl p-5 text-center mb-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sandCard border border-sandBorder text-xs font-semibold text-warmText mb-3">
-            <span id="fastingStatusDot" class="w-2 h-2 rounded-full bg-stone-400"></span>
-            <span id="fastingStatusText">단식 대기 중</span>
-            <span class="text-mutedText">·</span>
-            <span id="fastingTargetLabel" class="text-terracotta">목표 16시간</span>
-          </div>
-
-          <div id="fastingTimerDisplay" class="text-3xl sm:text-4xl font-bold tracking-wider text-espresso tabular-nums my-1">
-            00:00:00
-          </div>
-          <p id="fastingSubInfo" class="text-xs text-mutedText mt-1">
-            단식 시작 버튼을 누르면 실시간 경과 시간이 측정됩니다.
-          </p>
-
-          <!-- 진행률 바 -->
-          <div class="mt-4">
-            <div class="flex justify-between text-xs font-medium text-mutedText mb-1.5">
-              <span>진행률 <strong id="fastingPercentText" class="text-warmText">0%</strong></span>
-              <span id="fastingRemainingText">남은 시간: 16시간 0분</span>
-            </div>
-            <div class="w-full h-3 bg-sandCard rounded-full overflow-hidden border border-sandBorder/60">
-              <div id="fastingProgressBar" class="progress-fill h-full bg-terracotta rounded-full" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 단식 시작 / 종료 컨트롤 버튼 -->
-        <div class="flex items-center gap-3">
-          <button
-            id="startFastingBtn"
-            type="button"
-            onclick="startFasting()"
-            class="flex-1 py-3 px-4 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm shadow-sm transition active:scale-[0.99]"
-          >
-            단식 시작하기
-          </button>
-          <button
-            id="stopFastingBtn"
-            type="button"
-            onclick="stopFasting()"
-            class="hidden flex-1 py-3 px-4 rounded-2xl bg-espresso hover:bg-[#2A1E15] text-white font-semibold text-sm shadow-sm transition active:scale-[0.99]"
-          >
-            단식 종료 및 완료
-          </button>
-        </div>
-      </section>
-
-      <!-- 카드 2: 일일 칼로리 & 식단 기록 -->
-      <section class="bg-white border border-sandBorder rounded-3xl p-5 sm:p-6 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-sandCard border border-sandBorder flex items-center justify-center text-terracotta">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
-                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
-                <line x1="6" y1="1" x2="6" y2="4"></line>
-                <line x1="10" y1="1" x2="10" y2="4"></line>
-                <line x1="14" y1="1" x2="14" y2="4"></line>
-              </svg>
-            </div>
+        <!-- 상단 2열 그리드: 간헐적 단식 타이머 + 일일 칼로리 권장 섭취 현황 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- 좌측: 간헐적 단식 트래커 -->
+          <section class="bg-cardBg border border-sandBorder rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
             <div>
-              <h3 class="text-base sm:text-lg font-bold text-warmText">일일 칼로리 &amp; 식단 기록</h3>
-              <p class="text-xs text-mutedText">오늘 섭취한 음식과 칼로리를 끼니별로 기록하세요</p>
-            </div>
-          </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-xl bg-sandCard border border-sandBorder flex items-center justify-center text-terracotta">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                  </div>
+                  <h2 class="text-base sm:text-lg font-bold text-warmText">간헐적 단식 트래커</h2>
+                </div>
+                <div class="flex items-center gap-1 bg-sandCard p-1 rounded-xl border border-sandBorder">
+                  <button type="button" onclick="setFastingPlan(16)" data-plan="16" class="plan-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">16:8</button>
+                  <button type="button" onclick="setFastingPlan(18)" data-plan="18" class="plan-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">18:6</button>
+                  <button type="button" onclick="setFastingPlan(20)" data-plan="20" class="plan-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">20:4</button>
+                  <button type="button" onclick="openCustomPlanInput()" data-plan="custom" class="plan-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">지정</button>
+                </div>
+              </div>
 
-          <!-- 목표 칼로리 설정 인라인 폼 -->
-          <div class="flex items-center gap-2 bg-cream px-3 py-1.5 rounded-2xl border border-sandBorder">
-            <label for="calorieGoalInput" class="text-xs font-semibold text-mutedText">일일 목표:</label>
-            <input
-              type="number"
-              id="calorieGoalInput"
-              min="500"
-              max="10000"
-              step="50"
-              placeholder="2000"
-              onchange="updateCalorieGoal()"
-              class="w-20 px-2 py-1 rounded-lg bg-white border border-sandBorder text-xs font-bold text-warmText text-right focus:outline-none focus:border-terracotta"
-            />
-            <span class="text-xs font-medium text-mutedText">kcal</span>
-          </div>
+              <!-- 사용자 지정 시간 입력창 -->
+              <div id="customPlanBox" class="hidden mb-3 p-3 rounded-2xl bg-sandCard border border-sandBorder flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-warmText">목표 단식 시간(1~72h):</span>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" id="customHoursInput" min="1" max="72" placeholder="14" class="w-16 px-2.5 py-1 rounded-lg bg-white border border-sandBorder text-xs font-bold" />
+                  <button type="button" onclick="applyCustomFastingPlan()" class="px-3 py-1 rounded-lg bg-terracotta text-white text-xs font-semibold">적용</button>
+                </div>
+              </div>
+
+              <div class="bg-sandCard/60 border border-sandBorder rounded-2xl p-4 text-center mb-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cardBg border border-sandBorder text-xs font-semibold text-warmText mb-2">
+                  <span id="fastingStatusDot" class="w-2 h-2 rounded-full bg-stone-400"></span>
+                  <span id="fastingStatusText">단식 대기 중</span>
+                  <span class="text-mutedText">·</span>
+                  <span id="fastingTargetLabel" class="text-terracotta">목표 16시간</span>
+                </div>
+                <div id="fastingTimerDisplay" class="text-3xl sm:text-4xl font-bold tracking-wider text-espresso tabular-nums my-1">
+                  00:00:00
+                </div>
+                <p id="fastingSubInfo" class="text-xs text-mutedText">단식 시작 버튼을 누르면 실시간 경과 시간이 측정됩니다.</p>
+
+                <div class="mt-3.5">
+                  <div class="flex justify-between text-xs font-medium text-mutedText mb-1">
+                    <span>달성률 <strong id="fastingPercentText" class="text-warmText">0%</strong></span>
+                    <span id="fastingRemainingText">남은 시간: 16시간 0분</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-sandCard rounded-full overflow-hidden border border-sandBorder/70">
+                    <div id="fastingProgressBar" class="progress-fill h-full bg-terracotta rounded-full" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-2.5">
+              <button
+                id="startFastingBtn"
+                type="button"
+                onclick="startFasting()"
+                class="flex-1 py-2.5 px-4 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm shadow-sm transition active:scale-95"
+              >
+                단식 시작하기
+              </button>
+              <button
+                id="stopFastingBtn"
+                type="button"
+                onclick="stopFasting()"
+                class="hidden flex-1 py-2.5 px-4 rounded-2xl bg-espresso hover:bg-[#2A1E15] text-white font-semibold text-sm shadow-sm transition active:scale-95"
+              >
+                단식 종료 (목표 달성 기록)
+              </button>
+            </div>
+          </section>
+
+          <!-- 우측: 일일 권장 섭취 칼로리 요약 (탭 2 목표와 자동 연동) -->
+          <section class="bg-cardBg border border-sandBorder rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-xl bg-sandCard border border-sandBorder flex items-center justify-center text-terracotta">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                  </div>
+                  <h2 class="text-base sm:text-lg font-bold text-warmText">일일 섭취 칼로리 현황</h2>
+                </div>
+                <span id="calorieSyncBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sandCard text-warmText border border-sandBorder">
+                  기본 권장량 기준
+                </span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-center mb-4">
+                <div class="bg-sandCard/60 rounded-2xl p-3 border border-sandBorder">
+                  <div class="text-[11px] font-medium text-mutedText mb-0.5">권장 섭취량</div>
+                  <div class="text-base sm:text-lg font-bold text-warmText"><span id="summaryGoalCal">2,000</span> <span class="text-xs font-normal">kcal</span></div>
+                </div>
+                <div class="bg-sandCard/60 rounded-2xl p-3 border border-sandBorder">
+                  <div class="text-[11px] font-medium text-mutedText mb-0.5">오늘 섭취량</div>
+                  <div class="text-base sm:text-lg font-bold text-terracotta"><span id="summaryIntakeCal">0</span> <span class="text-xs font-normal">kcal</span></div>
+                </div>
+                <div class="bg-sandCard/60 rounded-2xl p-3 border border-sandBorder">
+                  <div class="text-[11px] font-medium text-mutedText mb-0.5">잔여 칼로리</div>
+                  <div id="summaryRemainWrap" class="text-base sm:text-lg font-bold text-emerald-700"><span id="summaryRemainCal">2,000</span> <span class="text-xs font-normal">kcal</span></div>
+                </div>
+              </div>
+
+              <div class="bg-sandCard/40 border border-sandBorder rounded-2xl p-3.5 mb-3">
+                <div class="flex justify-between text-xs font-medium text-mutedText mb-1.5">
+                  <span>일일 권장량 대비 섭취 비율</span>
+                  <span id="caloriePercentText" class="font-bold text-warmText">0%</span>
+                </div>
+                <div class="w-full h-3 bg-sandCard rounded-full overflow-hidden border border-sandBorder">
+                  <div id="calorieProgressBar" class="progress-fill h-full bg-terracotta rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 text-xs text-mutedText bg-sandCard/60 px-3.5 py-2.5 rounded-2xl border border-sandBorder">
+              <span id="goalSyncDescription">탭 2에서 목표 체중·기간을 설정하면 권장 칼로리가 자동 역산됩니다.</span>
+              <button type="button" onclick="switchTab('tab2')" class="text-terracotta font-bold hover:underline shrink-0">목표 설정 →</button>
+            </div>
+          </section>
         </div>
 
-        <!-- 칼로리 요약 현황 카드 -->
-        <div class="bg-cream border border-sandBorder rounded-2xl p-4 sm:p-5 mb-5">
-          <div class="grid grid-cols-3 gap-2 text-center mb-4">
-            <div class="bg-white rounded-2xl p-3 border border-sandBorder/70">
-              <div class="text-[11px] font-medium text-mutedText mb-0.5">목표 칼로리</div>
-              <div class="text-base sm:text-lg font-bold text-warmText"><span id="summaryGoalCal">2,000</span> <span class="text-xs font-normal">kcal</span></div>
+        <!-- 하단: 한국 음식 칼로리 DB 검색 & 식단 추가 카드 -->
+        <section class="bg-cardBg border border-sandBorder rounded-3xl p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-warmText">🥗 음식 칼로리 DB 검색 및 식단 추가</h3>
+              <p class="text-xs text-mutedText">한국 음식 100여 종 내장 DB에서 검색해 클릭하거나 직접 칼로리를 입력하세요</p>
             </div>
-            <div class="bg-white rounded-2xl p-3 border border-sandBorder/70">
-              <div class="text-[11px] font-medium text-mutedText mb-0.5">섭취 칼로리</div>
-              <div class="text-base sm:text-lg font-bold text-terracotta"><span id="summaryIntakeCal">0</span> <span class="text-xs font-normal">kcal</span></div>
-            </div>
-            <div class="bg-white rounded-2xl p-3 border border-sandBorder/70">
-              <div class="text-[11px] font-medium text-mutedText mb-0.5">잔여 칼로리</div>
-              <div id="summaryRemainWrap" class="text-base sm:text-lg font-bold text-emerald-700"><span id="summaryRemainCal">2,000</span> <span class="text-xs font-normal">kcal</span></div>
+            <!-- 카테고리 빠른 필터 태그 -->
+            <div class="flex flex-wrap gap-1.5" id="foodDbCategoryFilters">
+              <button type="button" onclick="filterDbCategory('전체')" data-dbcat="전체" class="db-cat-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-espresso text-white">전체</button>
+              <button type="button" onclick="filterDbCategory('밥/면')" data-dbcat="밥/면" class="db-cat-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sandCard text-warmText border border-sandBorder">밥/면</button>
+              <button type="button" onclick="filterDbCategory('국/찌개')" data-dbcat="국/찌개" class="db-cat-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sandCard text-warmText border border-sandBorder">국/찌개</button>
+              <button type="button" onclick="filterDbCategory('고기/반찬')" data-dbcat="고기/반찬" class="db-cat-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sandCard text-warmText border border-sandBorder">고기/반찬</button>
+              <button type="button" onclick="filterDbCategory('간식/음료')" data-dbcat="간식/음료" class="db-cat-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sandCard text-warmText border border-sandBorder">간식/음료</button>
             </div>
           </div>
 
-          <!-- 칼로리 프로그레스 바 -->
-          <div>
-            <div class="flex justify-between text-xs font-medium text-mutedText mb-1.5">
-              <span>섭취 달성률</span>
-              <span id="caloriePercentText" class="font-semibold text-warmText">0%</span>
-            </div>
-            <div class="w-full h-3 bg-sandCard rounded-full overflow-hidden border border-sandBorder/60">
-              <div id="calorieProgressBar" class="progress-fill h-full bg-terracotta rounded-full" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 식단 추가 입력 폼 -->
-        <form id="mealForm" onsubmit="addMealEntry(event)" class="bg-sandCard/50 border border-sandBorder rounded-2xl p-4 mb-5">
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-            <div class="sm:col-span-3">
-              <label for="mealCategory" class="block text-[11px] font-semibold text-mutedText mb-1">끼니 구분</label>
-              <select id="mealCategory" class="w-full px-3 py-2.5 rounded-xl bg-white border border-sandBorder text-sm font-medium text-warmText focus:outline-none focus:border-terracotta">
-                <option value="아침">🌅 아침</option>
-                <option value="점심">☀️ 점심</option>
-                <option value="저녁">🌙 저녁</option>
-                <option value="간식">🍎 간식</option>
-              </select>
-            </div>
-            <div class="sm:col-span-5">
-              <label for="mealName" class="block text-[11px] font-semibold text-mutedText mb-1">음식명</label>
+          <!-- 음식 DB 검색창 & 자동완성 결과 패널 -->
+          <div class="relative mb-4">
+            <div class="flex items-center bg-white border border-sandBorder rounded-2xl px-3.5 py-2.5 focus-within:border-terracotta shadow-xs">
+              <svg class="w-4 h-4 text-mutedText mr-2.5 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+              </svg>
               <input
                 type="text"
-                id="mealName"
-                required
-                placeholder="예: 현미밥과 닭가슴살 샐러드"
-                class="w-full px-3 py-2.5 rounded-xl bg-white border border-sandBorder text-sm text-warmText placeholder:text-stone-400 focus:outline-none focus:border-terracotta"
+                id="foodDbSearchInput"
+                oninput="handleFoodDbSearch(this.value)"
+                onfocus="handleFoodDbSearch(this.value)"
+                placeholder="음식명 검색 (예: 현미밥, 김치찌개, 닭가슴살, 삼겹살, 아메리카노, 사과...)"
+                class="w-full text-sm text-warmText placeholder:text-stone-400 focus:outline-none bg-transparent"
               />
-            </div>
-            <div class="sm:col-span-2">
-              <label for="mealCalories" class="block text-[11px] font-semibold text-mutedText mb-1">칼로리 (kcal)</label>
-              <input
-                type="number"
-                id="mealCalories"
-                required
-                min="1"
-                max="5000"
-                placeholder="450"
-                class="w-full px-3 py-2.5 rounded-xl bg-white border border-sandBorder text-sm text-warmText placeholder:text-stone-400 focus:outline-none focus:border-terracotta"
-              />
-            </div>
-            <div class="sm:col-span-2 flex items-end">
               <button
-                type="submit"
-                class="w-full py-2.5 px-3 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm transition shadow-sm active:scale-95"
+                type="button"
+                id="clearFoodSearchBtn"
+                onclick="clearFoodDbSearch()"
+                class="hidden text-xs text-mutedText hover:text-warmText px-2"
               >
-                + 추가
+                지우기
+              </button>
+            </div>
+
+            <!-- 검색 추천 리스트 -->
+            <div
+              id="foodDbResultsDropdown"
+              class="hidden mt-1.5 max-h-56 overflow-y-auto bg-white border border-sandBorder rounded-2xl shadow-lg divide-y divide-sandBorder/50 z-20"
+            ></div>
+          </div>
+
+          <!-- 식단 추가 입력 폼 -->
+          <form id="mealForm" onsubmit="addMealEntry(event)" class="bg-sandCard/60 border border-sandBorder rounded-2xl p-4 mb-5">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <div class="sm:col-span-3">
+                <label for="mealCategory" class="block text-[11px] font-semibold text-mutedText mb-1">끼니 구분</label>
+                <select id="mealCategory" class="w-full px-3 py-2.5 rounded-xl bg-white border border-sandBorder text-sm font-medium text-warmText focus:outline-none focus:border-terracotta">
+                  <option value="아침">🌅 아침</option>
+                  <option value="점심">☀️ 점심</option>
+                  <option value="저녁">🌙 저녁</option>
+                  <option value="간식">🍎 간식</option>
+                </select>
+              </div>
+              <div class="sm:col-span-5">
+                <label for="mealName" class="block text-[11px] font-semibold text-mutedText mb-1">음식명 (DB 선택 또는 직접 입력)</label>
+                <input
+                  type="text"
+                  id="mealName"
+                  required
+                  placeholder="예: 현미밥 (1공기 210g)"
+                  class="w-full px-3 py-2.5 rounded-xl bg-white border border-sandBorder text-sm text-warmText placeholder:text-stone-400 focus:outline-none focus:border-terracotta"
+                />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="mealCalories" class="block text-[11px] font-semibold text-mutedText mb-1">칼로리 (kcal)</label>
+                <input
+                  type="number"
+                  id="mealCalories"
+                  required
+                  min="1"
+                  max="5000"
+                  placeholder="310"
+                  class="w-full px-3 py-2.5 rounded-xl bg-white border border-sandBorder text-sm text-warmText placeholder:text-stone-400 focus:outline-none focus:border-terracotta"
+                />
+              </div>
+              <div class="sm:col-span-2 flex items-end">
+                <button
+                  type="submit"
+                  class="w-full py-2.5 px-3 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm transition shadow-sm active:scale-95"
+                >
+                  + 식단 추가
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- 선택된 날짜의 기록된 식단 목록 -->
+          <div id="mealListContainer" class="space-y-2.5"></div>
+        </section>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: 체중 & 걷기 소모 · 최근 7일 칼로리 수지 (캡처 4 레이아웃 구현) -->
+      <!-- =================================================================== -->
+      <div id="tab2View" class="hidden space-y-6">
+
+        <!-- 상단 전체 너비 카드: 다이어트 목표 체중 & 기간 설정 -->
+        <section class="bg-cardBg border border-sandBorder rounded-3xl p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-sandCard border border-sandBorder flex items-center justify-center text-terracotta shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <circle cx="12" cy="12" r="6"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-warmText">다이어트 목표 체중 &amp; 기간 설정</h2>
+                <p class="text-xs text-mutedText">목표 체중과 달성일을 정하면 체지방 1kg(7,700kcal) 기준으로 탭 1 권장 섭취량을 자동 역산합니다</p>
+              </div>
+            </div>
+            <span id="goalStatusBadge" class="px-3 py-1 rounded-full bg-sandCard border border-sandBorder text-xs font-semibold text-mutedText">
+              목표 미설정
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end mb-4">
+            <div class="md:col-span-3">
+              <label for="goalTargetWeightInput" class="block text-xs font-semibold text-warmText mb-1.5">목표 체중 (kg)</label>
+              <input
+                type="number"
+                id="goalTargetWeightInput"
+                step="0.1"
+                min="25"
+                max="250"
+                placeholder="예: 68.0"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-sandBorder text-sm text-warmText focus:outline-none focus:border-terracotta"
+              />
+            </div>
+            <div class="md:col-span-3">
+              <label for="goalTargetDateInput" class="block text-xs font-semibold text-warmText mb-1.5">목표 달성 기한</label>
+              <input
+                type="date"
+                id="goalTargetDateInput"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-sandBorder text-sm text-warmText focus:outline-none focus:border-terracotta"
+              />
+            </div>
+            <div class="md:col-span-3">
+              <span class="block text-xs font-semibold text-warmText mb-1.5">빠른 기간 선택 (오늘 기준)</span>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" onclick="setQuickGoalWeeks(4)" class="py-2.5 rounded-2xl bg-sandCard hover:bg-sandHover border border-sandBorder text-xs font-semibold text-warmText transition">4주</button>
+                <button type="button" onclick="setQuickGoalWeeks(8)" class="py-2.5 rounded-2xl bg-sandCard hover:bg-sandHover border border-sandBorder text-xs font-semibold text-warmText transition">8주</button>
+                <button type="button" onclick="setQuickGoalWeeks(12)" class="py-2.5 rounded-2xl bg-sandCard hover:bg-sandHover border border-sandBorder text-xs font-semibold text-warmText transition">12주</button>
+              </div>
+            </div>
+            <div class="md:col-span-3 flex gap-2">
+              <button
+                type="button"
+                onclick="saveDietGoalPlan()"
+                class="flex-1 py-2.5 px-4 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-xs sm:text-sm shadow-sm transition active:scale-95"
+              >
+                목표 저장·반영
+              </button>
+              <button
+                type="button"
+                onclick="clearDietGoalPlan()"
+                class="py-2.5 px-3.5 rounded-2xl bg-sandCard hover:bg-sandHover border border-sandBorder text-warmText font-semibold text-xs sm:text-sm transition"
+              >
+                해제
               </button>
             </div>
           </div>
-        </form>
 
-        <!-- 끼니별 식단 리스트 -->
-        <div id="mealListContainer" class="space-y-2.5">
-          <!-- JS에서 렌더링 -->
-        </div>
-      </section>
+          <div id="goalCalculationBanner" class="bg-sandCard/70 border border-sandBorder rounded-2xl px-4 py-3 text-xs text-mutedText">
+            목표 체중과 달성일을 입력하면 하루 감량 칼로리와 목표 가이드선이 그래프에 표시됩니다.
+          </div>
+        </section>
 
-      <!-- 카드 3: 체중 목표 관리 (본인 화면 내부 전용) -->
-      <section class="bg-white border border-sandBorder rounded-3xl p-5 sm:p-6 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-sandCard border border-sandBorder flex items-center justify-center text-terracotta">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
-                <line x1="7" y1="7" x2="7.01" y2="7"></line>
-              </svg>
-            </div>
+        <!-- 중단 2열 그리드: 좌측(체중 & 걷기 소모 기록) / 우측(최근 7일 칼로리 수지 & 체중 증감) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- 좌측 카드: 체중 & 걷기 소모 기록 -->
+          <section class="bg-cardBg border border-sandBorder rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
             <div>
-              <h3 class="text-base sm:text-lg font-bold text-warmText">체중 목표 관리</h3>
-              <p class="text-xs text-mutedText">이 영역의 체중 정보는 본인 화면에서만 표시됩니다</p>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <h3 class="text-base sm:text-lg font-bold text-warmText">체중 &amp; 걷기 소모 기록</h3>
+                <input
+                  type="date"
+                  id="weightRecordDateInput"
+                  class="px-3 py-1.5 rounded-xl bg-white border border-sandBorder text-xs font-semibold text-warmText focus:outline-none focus:border-terracotta"
+                />
+              </div>
+
+              <form id="weightActivityForm" onsubmit="saveWeightAndActivity(event)" class="space-y-4">
+                <div class="grid grid-cols-3 gap-2.5">
+                  <div>
+                    <label for="inputWeightKg" class="block text-[11px] font-semibold text-mutedText mb-1">몸무게 (kg)</label>
+                    <input
+                      type="number"
+                      id="inputWeightKg"
+                      step="0.1"
+                      min="25"
+                      max="250"
+                      placeholder="예: 72.5"
+                      class="w-full px-3 py-2.5 rounded-xl bg-white border border-sandBorder text-sm text-warmText focus:outline-none focus:border-terracotta"
+                    />
+                  </div>
+                  <div>
+                    <label for="inputWalkKm" class="block text-[11px] font-semibold text-mutedText mb-1">걸은 거리 (km)</label>
+                    <input
+                      type="number"
+                      id="inputWalkKm"
+                      step="0.1"
+                      min="0"
+                      max="100"
+                      oninput="syncWalkFromKm(this.value)"
+                      placeholder="예: 4.5"
+                      class="w-full px-3 py-2.5 rounded-xl bg-white border border-sandBorder text-sm text-warmText focus:outline-none focus:border-terracotta"
+                    />
+                  </div>
+                  <div>
+                    <label for="inputWalkSteps" class="block text-[11px] font-semibold text-mutedText mb-1">또는 걸음 수</label>
+                    <input
+                      type="number"
+                      id="inputWalkSteps"
+                      step="100"
+                      min="0"
+                      max="150000"
+                      oninput="syncWalkFromSteps(this.value)"
+                      placeholder="예: 6500"
+                      class="w-full px-3 py-2.5 rounded-xl bg-white border border-sandBorder text-sm text-warmText focus:outline-none focus:border-terracotta"
+                    />
+                  </div>
+                </div>
+
+                <!-- 당일 컨디션 메모 -->
+                <div>
+                  <span class="block text-[11px] font-semibold text-mutedText mb-1.5">당일 컨디션 메모 (수분·외식 오차 참고용)</span>
+                  <div class="flex flex-wrap gap-1.5" id="conditionMemoGroup">
+                    <button type="button" onclick="selectConditionMemo('정상')" data-cond="정상" class="cond-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">✨ 정상</button>
+                    <button type="button" onclick="selectConditionMemo('외식/과식')" data-cond="외식/과식" class="cond-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">🍔 외식/과식</button>
+                    <button type="button" onclick="selectConditionMemo('부종')" data-cond="부종" class="cond-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">💧 부종</button>
+                    <button type="button" onclick="selectConditionMemo('운동함')" data-cond="운동함" class="cond-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">🏃 운동함</button>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full py-3 px-4 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm shadow-sm transition active:scale-[0.99]"
+                >
+                  체중 및 활동량 저장하기
+                </button>
+              </form>
             </div>
-          </div>
-          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sandCard text-warmText border border-sandBorder">
-            🔒 비공개 개인 데이터
-          </span>
+
+            <!-- 하단 3개 신체 지표 박스: 최근 체중 / BMI 지수 / 기초대사량(BMR) -->
+            <div class="grid grid-cols-3 gap-2.5 mt-5 pt-4 border-t border-sandBorder/70">
+              <div class="bg-sandCard/70 border border-sandBorder rounded-2xl p-3 text-center">
+                <div class="text-[11px] font-medium text-mutedText mb-1">최근 체중</div>
+                <div id="metricLatestWeight" class="text-base sm:text-lg font-bold text-warmText">- kg</div>
+              </div>
+              <div class="bg-sandCard/70 border border-sandBorder rounded-2xl p-3 text-center">
+                <div class="text-[11px] font-medium text-mutedText mb-1">BMI 지수</div>
+                <div class="flex items-center justify-center gap-1 flex-wrap">
+                  <span id="metricBmiValue" class="text-base sm:text-lg font-bold text-warmText">-</span>
+                  <span id="metricBmiBadge" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800">측정대기</span>
+                </div>
+              </div>
+              <div class="bg-sandCard/70 border border-sandBorder rounded-2xl p-3 text-center">
+                <div class="text-[11px] font-medium text-mutedText mb-1">기초대사량(BMR)</div>
+                <div id="metricBmrValue" class="text-base sm:text-lg font-bold text-warmText">- kcal</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 우측 카드: 최근 7일 칼로리 수지 & 체중 증감 -->
+          <section class="bg-cardBg border border-sandBorder rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-warmText">최근 7일 칼로리 수지 &amp; 체중 증감</h3>
+                  <p class="text-xs text-mutedText">하루 오차를 줄이기 위한 일주일 누적 섭취 vs 소모(BMR+걷기) 비교</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-sandCard border border-sandBorder text-[11px] font-semibold text-warmText shrink-0">
+                  최근 7일
+                </span>
+              </div>
+
+              <!-- 7일 총 섭취 vs 7일 총 소모 -->
+              <div class="grid grid-cols-2 gap-3 mb-4">
+                <div class="bg-sandCard/60 border border-sandBorder rounded-2xl p-3.5">
+                  <div class="text-xs font-medium text-mutedText mb-1">7일 총 섭취 칼로리</div>
+                  <div id="sevenDayTotalIntake" class="text-xl sm:text-2xl font-bold text-warmText tabular-nums">0 kcal</div>
+                  <div id="sevenDayAvgIntake" class="text-[11px] text-mutedText mt-1">일평균 0 kcal</div>
+                </div>
+                <div class="bg-sandCard/60 border border-sandBorder rounded-2xl p-3.5">
+                  <div class="text-xs font-medium text-mutedText mb-1">7일 총 소모 (BMR+걷기)</div>
+                  <div id="sevenDayTotalBurn" class="text-xl sm:text-2xl font-bold text-warmText tabular-nums">0 kcal</div>
+                  <div id="sevenDayWalkSummary" class="text-[11px] text-mutedText mt-1">총 걷기 0.0 km (0 kcal)</div>
+                </div>
+              </div>
+
+              <!-- 누적 차이 & 이론상 체중 변화 & 실제 체중 변화 박스 -->
+              <div class="bg-sandCard/60 border border-sandBorder rounded-2xl p-4 space-y-2.5 text-xs sm:text-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium text-warmText">7일 누적 칼로리 차이 (섭취 - 소모):</span>
+                  <span id="sevenDayCalorieDiff" class="font-bold text-terracotta tabular-nums">0 kcal</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-medium text-warmText">칼로리 기준 이론상 체중 변화:</span>
+                  <span id="sevenDayTheoreticalWeight" class="font-bold text-warmText tabular-nums">0.00 kg</span>
+                </div>
+                <div class="pt-2 border-t border-sandBorder/70 flex items-center justify-between">
+                  <span class="font-medium text-warmText">최근 7일 실제 체중 변화:</span>
+                  <span id="sevenDayActualWeight" class="text-xs font-semibold text-mutedText">주간 체중 2회 이상 기록 시 표시</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-mutedText leading-relaxed mt-4 pt-3 border-t border-sandBorder/50">
+              💡 체지방 1kg은 약 7,700kcal에 해당합니다. 염분이나 수분으로 인한 일일 변동 대신 7일 누적 수지와 추세선을 함께 확인하세요.
+            </p>
+          </section>
         </div>
 
-        <!-- 현재 체중 & 목표 체중 요약 카드 -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
-          <div class="bg-cream border border-sandBorder rounded-2xl p-4">
-            <div class="text-xs font-medium text-mutedText mb-1">최근 기록 체중</div>
-            <div id="displayCurrentWeight" class="text-2xl font-bold text-warmText">미입력</div>
+        <!-- 하단 전체 너비 카드: 체중 변화 추이 그래프 & 활동 기록 내역 -->
+        <section class="bg-cardBg border border-sandBorder rounded-3xl p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-warmText">📈 체중 변화 추이 &amp; 목표 가이드선</h3>
+              <p class="text-xs text-mutedText">기록된 체중 추세와 설정된 목표 체중 경로를 한눈에 비교합니다</p>
+            </div>
+            <span id="weightChartRangeLabel" class="text-xs font-medium text-mutedText">데이터 대기 중</span>
           </div>
-          <div class="bg-cream border border-sandBorder rounded-2xl p-4">
-            <div class="text-xs font-medium text-mutedText mb-1">목표 체중</div>
-            <div id="displayTargetWeight" class="text-2xl font-bold text-terracotta">미설정</div>
-          </div>
-          <div class="bg-cream border border-sandBorder rounded-2xl p-4">
-            <div class="text-xs font-medium text-mutedText mb-1">목표까지 차이</div>
-            <div id="displayWeightDiff" class="text-2xl font-bold text-espresso">-</div>
-          </div>
-        </div>
 
-        <!-- 체중 및 목표 입력 폼 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
-          <!-- 목표 체중 설정 -->
-          <form onsubmit="saveTargetWeight(event)" class="bg-sandCard/50 border border-sandBorder rounded-2xl p-4">
-            <label for="targetWeightInput" class="block text-xs font-bold text-warmText mb-2">🎯 목표 체중 설정 (kg)</label>
-            <div class="flex gap-2">
-              <input
-                type="number"
-                id="targetWeightInput"
-                step="0.1"
-                min="20"
-                max="300"
-                required
-                placeholder="예: 65.0"
-                class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-sandBorder text-sm text-warmText focus:outline-none focus:border-terracotta"
-              />
-              <button type="submit" class="px-4 py-2 rounded-xl bg-espresso hover:bg-[#2A1E15] text-white text-xs font-semibold transition shrink-0">
-                목표 저장
+          <div id="weightChartContainer" class="w-full h-48 bg-sandCard/40 border border-sandBorder rounded-2xl p-3 flex items-center justify-center mb-5 overflow-hidden">
+            <p class="text-xs text-mutedText">체중을 기록하면 변화 추이 그래프가 표시됩니다.</p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold text-mutedText mb-2.5">최근 체중 및 걷기 활동 기록 내역</h4>
+            <div id="weightActivityHistoryList" class="space-y-2"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: 주간 · 월간 식단 캘린더 (캡처 5 좌우 2단 레이아웃 구현) -->
+      <!-- =================================================================== -->
+      <div id="tab3View" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- 좌측 패널 (5컬럼): 월간 달력 -->
+          <section class="lg:col-span-5 bg-cardBg border border-sandBorder rounded-3xl p-5 shadow-sm">
+            <!-- 월 이동 헤더 -->
+            <div class="flex items-center justify-between mb-4">
+              <button
+                type="button"
+                onclick="changeCalendarMonth(-1)"
+                class="w-9 h-9 rounded-xl bg-sandCard hover:bg-sandHover border border-sandBorder flex items-center justify-center text-warmText font-bold transition"
+                aria-label="이전 달"
+              >
+                &lt;
+              </button>
+              <h2 id="calendarMonthTitle" class="text-base sm:text-lg font-bold text-warmText">2026년 12월</h2>
+              <button
+                type="button"
+                onclick="changeCalendarMonth(1)"
+                class="w-9 h-9 rounded-xl bg-sandCard hover:bg-sandHover border border-sandBorder flex items-center justify-center text-warmText font-bold transition"
+                aria-label="다음 달"
+              >
+                &gt;
               </button>
             </div>
-          </form>
 
-          <!-- 오늘 체중 기록 -->
-          <form onsubmit="addWeightLog(event)" class="bg-sandCard/50 border border-sandBorder rounded-2xl p-4">
-            <label for="currentWeightInput" class="block text-xs font-bold text-warmText mb-2">⚖️ 현재 체중 기록 (kg)</label>
-            <div class="flex gap-2">
-              <input
-                type="number"
-                id="currentWeightInput"
-                step="0.1"
-                min="20"
-                max="300"
-                required
-                placeholder="예: 68.5"
-                class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-sandBorder text-sm text-warmText focus:outline-none focus:border-terracotta"
-              />
-              <button type="submit" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold transition shrink-0">
-                체중 기록
+            <!-- 요일 헤더 (일 ~ 토) -->
+            <div class="grid grid-cols-7 text-center text-xs font-bold mb-2">
+              <div class="text-red-500">일</div>
+              <div class="text-warmText">월</div>
+              <div class="text-warmText">화</div>
+              <div class="text-warmText">수</div>
+              <div class="text-warmText">목</div>
+              <div class="text-warmText">금</div>
+              <div class="text-blue-600">토</div>
+            </div>
+
+            <!-- 날짜 그리드 -->
+            <div id="monthlyCalendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+
+            <!-- 하단 범례 & 이번 주로 이동 -->
+            <div class="mt-4 pt-3 border-t border-sandBorder/70 flex items-center justify-between text-[11px]">
+              <div class="flex items-center gap-1.5 text-mutedText">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
+                <span>단식목표 달성 · 숫자: 섭취 kcal</span>
+              </div>
+              <button
+                type="button"
+                onclick="jumpToCurrentWeek()"
+                class="font-bold text-terracotta hover:underline"
+              >
+                이번 주로 이동
               </button>
             </div>
-          </form>
-        </div>
+          </section>
 
-        <!-- 최근 체중 변화 추이 미니 차트 (SVG) -->
-        <div class="bg-cream border border-sandBorder rounded-2xl p-4 mb-5">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold text-warmText">📈 최근 체중 변화 추이 (최대 7회)</span>
-            <span id="weightChartRange" class="text-[11px] text-mutedText">기록을 추가하면 그래프가 표시됩니다</span>
-          </div>
-          <div id="weightChartContainer" class="w-full h-40 flex items-center justify-center bg-white rounded-xl border border-sandBorder/60 p-2 overflow-hidden">
-            <p class="text-xs text-mutedText">아직 기록된 체중 데이터가 없습니다.</p>
-          </div>
-        </div>
+          <!-- 우측 패널 (7컬럼): 주간 식단 상세 (월 ~ 일) -->
+          <section class="lg:col-span-7 bg-cardBg border border-sandBorder rounded-3xl p-5 shadow-sm">
+            <!-- 주간 네비게이션 헤더 -->
+            <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-sandBorder/70">
+              <button
+                type="button"
+                onclick="changeSelectedWeek(-1)"
+                class="px-3 py-1.5 rounded-xl bg-sandCard hover:bg-sandHover border border-sandBorder text-xs font-semibold text-warmText transition shrink-0"
+              >
+                &lt; 이전 주
+              </button>
+              <div class="text-center min-w-0">
+                <h3 id="weeklyRangeTitle" class="text-sm sm:text-base font-bold text-warmText truncate">12-07 ~ 12-13 주간 식단</h3>
+                <p id="weeklySummarySubtitle" class="text-[11px] text-mutedText mt-0.5">주간 누적 0 kcal · 기록일 평균 0 kcal</p>
+              </div>
+              <button
+                type="button"
+                onclick="changeSelectedWeek(1)"
+                class="px-3 py-1.5 rounded-xl bg-sandCard hover:bg-sandHover border border-sandBorder text-xs font-semibold text-warmText transition shrink-0"
+              >
+                다음 주 &gt;
+              </button>
+            </div>
 
-        <!-- 체중 기록 리스트 -->
-        <div>
-          <h4 class="text-xs font-bold text-mutedText mb-2.5">최근 체중 기록 내역</h4>
-          <div id="weightLogList" class="space-y-2">
-            <!-- JS에서 렌더링 -->
-          </div>
+            <!-- 월요일 ~ 일요일 7일 식단 카드 목록 -->
+            <div id="weeklyMealsListContainer" class="space-y-2.5"></div>
+          </section>
+
         </div>
-      </section>
+      </div>
 
     </div>
   </main>
 
+  <!-- 신체 프로필 / 기초대사량(BMR) 설정 모달 -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-cardBg border border-sandBorder rounded-3xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-warmText">👤 <span id="modalUserInitial"></span> 신체 정보 &amp; BMR 설정</h3>
+        <button type="button" onclick="closeProfileModal()" class="text-mutedText hover:text-warmText text-lg font-bold px-2">✕</button>
+      </div>
+      <p class="text-xs text-mutedText mb-4 leading-relaxed">
+        입력된 신장·나이·성별을 바탕으로 BMI 지수와 기초대사량(Mifflin-St Jeor 공식)이 자동 계산됩니다.
+      </p>
+      <form onsubmit="saveUserProfileSettings(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-warmText mb-1">성별</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-sandBorder bg-sandCard/50 cursor-pointer text-sm font-semibold">
+              <input type="radio" name="profileGender" value="M" class="accent-terracotta" /> 남성
+            </label>
+            <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-sandBorder bg-sandCard/50 cursor-pointer text-sm font-semibold">
+              <input type="radio" name="profileGender" value="F" class="accent-terracotta" /> 여성
+            </label>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="profileHeightInput" class="block text-xs font-semibold text-warmText mb-1">신장 (cm)</label>
+            <input type="number" id="profileHeightInput" step="0.1" min="100" max="230" required class="w-full px-3 py-2 rounded-xl bg-white border border-sandBorder text-sm" />
+          </div>
+          <div>
+            <label for="profileAgeInput" class="block text-xs font-semibold text-warmText mb-1">만 나이 (세)</label>
+            <input type="number" id="profileAgeInput" min="10" max="110" required class="w-full px-3 py-2 rounded-xl bg-white border border-sandBorder text-sm" />
+          </div>
+        </div>
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeProfileModal()" class="flex-1 py-2.5 rounded-xl bg-sandCard text-warmText text-xs font-semibold">취소</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- 푸터 -->
-  <footer class="max-w-3xl w-full mx-auto px-4 py-6 text-center text-xs text-mutedText">
-    모든 데이터는 브라우저 로컬 저장소(localStorage)에 사용자별로 안전하게 분리 저장됩니다.
+  <footer class="max-w-5xl w-full mx-auto px-4 py-6 text-center text-xs text-mutedText">
+    모든 데이터는 브라우저 로컬 저장소(localStorage)에 사용자별로 독립 저장되며 상단 바에 체중이 노출되지 않습니다.
   </footer>
 
   <script>
-    // ==========================================
-    // 1. 상수 및 초기 상태 정의
-    // ==========================================
+    // =========================================================================
+    // 1. 내장 한국 음식 칼로리 DB (100+ 대표 한국 식단 및 간식/음료)
+    // =========================================================================
+    const KOREAN_FOOD_DB = [
+      // 밥/면류
+      { name: '백미밥 (1공기 210g)', kcal: 310, cat: '밥/면' },
+      { name: '현미밥 (1공기 210g)', kcal: 320, cat: '밥/면' },
+      { name: '잡곡밥 (1공기 210g)', kcal: 315, cat: '밥/면' },
+      { name: '곤약밥 (1팩 150g)', kcal: 145, cat: '밥/면' },
+      { name: '김치볶음밥 (1인분)', kcal: 540, cat: '밥/면' },
+      { name: '비빔밥 (1그릇)', kcal: 560, cat: '밥/면' },
+      { name: '제육덮밥 (1그릇)', kcal: 680, cat: '밥/면' },
+      { name: '오징어덮밥 (1그릇)', kcal: 580, cat: '밥/면' },
+      { name: '카레라이스 (1그릇)', kcal: 550, cat: '밥/면' },
+      { name: '야채김밥 (1줄)', kcal: 460, cat: '밥/면' },
+      { name: '참치김밥 (1줄)', kcal: 550, cat: '밥/면' },
+      { name: '유부초밥 (5개)', kcal: 380, cat: '밥/면' },
+      { name: '전복죽 (1그릇)', kcal: 340, cat: '밥/면' },
+      { name: '닭죽 (1그릇)', kcal: 360, cat: '밥/면' },
+      { name: '물냉면 (1그릇)', kcal: 480, cat: '밥/면' },
+      { name: '비빔냉면 (1그릇)', kcal: 540, cat: '밥/면' },
+      { name: '잔치국수 (1그릇)', kcal: 420, cat: '밥/면' },
+      { name: '비빔국수 (1그릇)', kcal: 510, cat: '밥/면' },
+      { name: '칼국수 (1그릇)', kcal: 490, cat: '밥/면' },
+      { name: '짜장면 (1그릇)', kcal: 790, cat: '밥/면' },
+      { name: '짬뽕 (1그릇)', kcal: 680, cat: '밥/면' },
+      { name: '라면 (1봉지)', kcal: 505, cat: '밥/면' },
+      { name: '떡볶이 (1인분)', kcal: 480, cat: '밥/면' },
+      { name: '식빵 (1장 35g)', kcal: 95, cat: '밥/면' },
+      { name: '통밀빵 (1장 40g)', kcal: 100, cat: '밥/면' },
+
+      // 국/찌개류
+      { name: '된장찌개 (1인분)', kcal: 165, cat: '국/찌개' },
+      { name: '김치찌개 (1인분)', kcal: 245, cat: '국/찌개' },
+      { name: '순두부찌개 (1인분)', kcal: 230, cat: '국/찌개' },
+      { name: '부대찌개 (1인분)', kcal: 460, cat: '국/찌개' },
+      { name: '청국장찌개 (1인분)', kcal: 210, cat: '국/찌개' },
+      { name: '미역국 (1그릇)', kcal: 95, cat: '국/찌개' },
+      { name: '소고기무국 (1그릇)', kcal: 130, cat: '국/찌개' },
+      { name: '콩나물국 (1그릇)', kcal: 65, cat: '국/찌개' },
+      { name: '북엇국 (1그릇)', kcal: 110, cat: '국/찌개' },
+      { name: '갈비탕 (1그릇)', kcal: 420, cat: '국/찌개' },
+      { name: '설렁탕 (1그릇)', kcal: 410, cat: '국/찌개' },
+      { name: '삼계탕 (1마리)', kcal: 890, cat: '국/찌개' },
+      { name: '육개장 (1그릇)', kcal: 330, cat: '국/찌개' },
+      { name: '순대국밥 (1그릇)', kcal: 640, cat: '국/찌개' },
+      { name: '돼지국밥 (1그릇)', kcal: 620, cat: '국/찌개' },
+      { name: '떡만둣국 (1그릇)', kcal: 540, cat: '국/찌개' },
+
+      // 고기/반찬류
+      { name: '닭가슴살 (100g)', kcal: 109, cat: '고기/반찬' },
+      { name: '훈제 닭가슴살 (1팩 100g)', kcal: 125, cat: '고기/반찬' },
+      { name: '삶은 달걀 (1개)', kcal: 75, cat: '고기/반찬' },
+      { name: '달걀프라이 (1개)', kcal: 105, cat: '고기/반찬' },
+      { name: '계란찜 (1인분)', kcal: 150, cat: '고기/반찬' },
+      { name: '두부부침 (100g)', kcal: 135, cat: '고기/반찬' },
+      { name: '생두부 (1/2모 150g)', kcal: 120, cat: '고기/반찬' },
+      { name: '삼겹살 구이 (1인분 200g)', kcal: 660, cat: '고기/반찬' },
+      { name: '목살 구이 (1인분 200g)', kcal: 520, cat: '고기/반찬' },
+      { name: '소고기 등심 구이 (150g)', kcal: 390, cat: '고기/반찬' },
+      { name: '소불고기 (1인분 150g)', kcal: 290, cat: '고기/반찬' },
+      { name: '제육볶음 (1인분 150g)', kcal: 340, cat: '고기/반찬' },
+      { name: '돈까스 (1장)', kcal: 580, cat: '고기/반찬' },
+      { name: '후라이드 치킨 (2조각)', kcal: 460, cat: '고기/반찬' },
+      { name: '구운 치킨 (2조각)', kcal: 310, cat: '고기/반찬' },
+      { name: '고등어구이 (1토막 100g)', kcal: 215, cat: '고기/반찬' },
+      { name: '연어 스테이크 (150g)', kcal: 310, cat: '고기/반찬' },
+      { name: '배추김치 (1접시 50g)', kcal: 18, cat: '고기/반찬' },
+      { name: '시금치나물 (1접시 70g)', kcal: 45, cat: '고기/반찬' },
+      { name: '콩나물무침 (1접시 70g)', kcal: 40, cat: '고기/반찬' },
+      { name: '멸치볶음 (1접시 30g)', kcal: 85, cat: '고기/반찬' },
+      { name: '닭가슴살 샐러드 (1볼)', kcal: 260, cat: '고기/반찬' },
+      { name: '그린 샐러드 + 드레싱 (1볼)', kcal: 140, cat: '고기/반찬' },
+
+      // 간식/음료류
+      { name: '아메리카노 (1잔)', kcal: 10, cat: '간식/음료' },
+      { name: '카페라떼 (1잔)', kcal: 180, cat: '간식/음료' },
+      { name: '바닐라라떼 (1잔)', kcal: 250, cat: '간식/음료' },
+      { name: '제로 콜라 (1캔 355ml)', kcal: 0, cat: '간식/음료' },
+      { name: '콜라 / 사이다 (1캔 250ml)', kcal: 110, cat: '간식/음료' },
+      { name: '무가당 두유 (1팩 190ml)', kcal: 95, cat: '간식/음료' },
+      { name: '흰우유 (1잔 200ml)', kcal: 130, cat: '간식/음료' },
+      { name: '그릭요거트 무가당 (100g)', kcal: 95, cat: '간식/음료' },
+      { name: '프로틴 쉐이크 (1스쿱+물)', kcal: 125, cat: '간식/음료' },
+      { name: '바나나 (1개 100g)', kcal: 93, cat: '간식/음료' },
+      { name: '사과 (1/2개 120g)', kcal: 68, cat: '간식/음료' },
+      { name: '방울토마토 (10알 150g)', kcal: 27, cat: '간식/음료' },
+      { name: '귤 (1개 80g)', kcal: 38, cat: '간식/음료' },
+      { name: '군고구마 (중 1개 150g)', kcal: 195, cat: '간식/음료' },
+      { name: '삶은 감자 (중 1개 130g)', kcal: 110, cat: '간식/음료' },
+      { name: '아몬드 (15알 약 18g)', kcal: 105, cat: '간식/음료' },
+      { name: '하루견과 (1봉 20g)', kcal: 115, cat: '간식/음료' },
+      { name: '단백질바 (1개 50g)', kcal: 195, cat: '간식/음료' },
+      { name: '초코파이 (1개)', kcal: 170, cat: '간식/음료' },
+      { name: '소금빵 (1개)', kcal: 285, cat: '간식/음료' },
+      { name: '크루아상 (1개)', kcal: 260, cat: '간식/음료' },
+      { name: '소주 (1병 360ml)', kcal: 408, cat: '간식/음료' },
+      { name: '맥주 (1캔 500ml)', kcal: 235, cat: '간식/음료' },
+    ];
+
+    // =========================================================================
+    // 2. 상수, 가족 기본 프로필 & 전역 상태
+    // =========================================================================
     const FAMILY_USERS = ['PHC', 'OHJ', 'PJH'];
-    const STORAGE_KEY_ACTIVE_USER = 'smart_tracker_active_user_v1';
-    const STORAGE_KEY_USER_DATA_PREFIX = 'smart_tracker_data_v1_';
+    const DEFAULT_PROFILES = {
+      PHC: { gender: 'M', height: 175, age: 42 },
+      OHJ: { gender: 'F', height: 162, age: 40 },
+      PJH: { gender: 'F', height: 165, age: 18 },
+    };
+
+    const STORAGE_KEY_ACTIVE_USER = 'smart_tracker_v2_active_user';
+    const STORAGE_KEY_DATA_PREFIX = 'smart_tracker_v2_data_';
 
     let currentUser = null;
+    let activeTab = 'tab1';
+    let activeDietDate = getTodayDateStr();
+    let selectedCondition = '정상';
+    let selectedDbCategory = '전체';
     let fastingTimerInterval = null;
 
-    // 사용자별 기본 빈 데이터 구조 생성기 (더미 데이터 없음)
-    function createEmptyUserData() {
+    // 탭 3 주간/월간 달력 상태
+    let calendarViewYear = new Date().getFullYear();
+    let calendarViewMonth = new Date().getMonth(); // 0-indexed
+    let selectedWeekMonday = getMondayOfDate(getTodayDateStr());
+
+    // =========================================================================
+    // 3. 날짜 및 수학 계산 유틸리티
+    // =========================================================================
+    function getTodayDateStr() {
+      const now = new Date();
+      return formatDateObj(now);
+    }
+
+    function formatDateObj(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseDateStr(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDaysToDateStr(dateStr, days) {
+      const d = parseDateStr(dateStr);
+      d.setDate(d.getDate() + days);
+      return formatDateObj(d);
+    }
+
+    // 특정 날짜가 속한 주의 월요일(YYYY-MM-DD) 반환 (월~일 주간 기준)
+    function getMondayOfDate(dateStr) {
+      const d = parseDateStr(dateStr);
+      const day = d.getDay(); // 0(일) ~ 6(토)
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      return formatDateObj(d);
+    }
+
+    // Mifflin-St Jeor 기초대사량(BMR) 계산
+    function calculateBMR(weightKg, heightCm, age, gender) {
+      if (!weightKg || !heightCm || !age) return 1500;
+      const base = 10 * weightKg + 6.25 * heightCm - 5 * age;
+      return Math.round(gender === 'M' ? base + 5 : base - 161);
+    }
+
+    // BMI 계산 및 판정 (대한비만학회 기준)
+    function calculateBMIInfo(weightKg, heightCm) {
+      if (!weightKg || !heightCm) return { bmi: null, label: '미측정', badgeClass: 'bg-stone-200 text-stone-700' };
+      const hM = heightCm / 100;
+      const bmi = weightKg / (hM * hM);
+      if (bmi < 18.5) return { bmi, label: '저체중', badgeClass: 'bg-blue-100 text-blue-800' };
+      if (bmi < 23) return { bmi, label: '정상', badgeClass: 'bg-emerald-100 text-emerald-800' };
+      if (bmi < 25) return { bmi, label: '과체중', badgeClass: 'bg-amber-100 text-amber-800' };
+      return { bmi, label: '비만', badgeClass: 'bg-red-100 text-red-800' };
+    }
+
+    // =========================================================================
+    // 4. LocalStorage 사용자별 데이터 구조 및 관리
+    // =========================================================================
+    function createEmptyUserData(userId) {
+      const def = DEFAULT_PROFILES[userId] || { gender: 'M', height: 170, age: 35 };
       return {
+        profile: { ...def },
         fasting: {
           planHours: 16,
           isCustom: false,
           isRunning: false,
-          startTime: null, // timestamp (ms)
+          startTime: null,
+          achievedDates: [], // ['2026-12-12', ...]
         },
         diet: {
-          dailyGoal: 2000,
           meals: [], // { id, date, category, name, calories, time }
         },
-        weight: {
+        goal: {
           targetWeight: null,
-          logs: [], // { id, dateStr, timestamp, weight }
+          targetDate: null,
         },
+        records: [], // { id, date, weight, walkKm, walkSteps, walkKcal, condition }
       };
     }
 
-    // 오늘 날짜 문자열 반환 (YYYY-MM-DD)
-    function getTodayDateStr() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    // 한국어 날짜 포맷 반환
-    function getFormattedKoreanDate() {
-      const now = new Date();
-      const days = ['일', '월', '화', '수', '목', '금', '토'];
-      return `${now.getMonth() + 1}월 ${now.getDate()}일 (${days[now.getDay()]})`;
-    }
-
-    // ==========================================
-    // 2. LocalStorage 사용자 데이터 입출력
-    // ==========================================
     function loadUserData(userId) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_USER_DATA_PREFIX + userId);
-        if (!raw) return createEmptyUserData();
+        const raw = localStorage.getItem(STORAGE_KEY_DATA_PREFIX + userId);
+        const base = createEmptyUserData(userId);
+        if (!raw) return base;
         const parsed = JSON.parse(raw);
         return {
-          fasting: { ...createEmptyUserData().fasting, ...(parsed.fasting || {}) },
-          diet: { ...createEmptyUserData().diet, ...(parsed.diet || {}) },
-          weight: { ...createEmptyUserData().weight, ...(parsed.weight || {}) },
+          profile: { ...base.profile, ...(parsed.profile || {}) },
+          fasting: { ...base.fasting, ...(parsed.fasting || {}) },
+          diet: { ...base.diet, ...(parsed.diet || {}) },
+          goal: { ...base.goal, ...(parsed.goal || {}) },
+          records: Array.isArray(parsed.records) ? parsed.records : [],
         };
       } catch (e) {
         console.error('데이터 로드 오류:', e);
-        return createEmptyUserData();
+        return createEmptyUserData(userId);
       }
     }
 
     function saveUserData(userId, data) {
       try {
-        localStorage.setItem(STORAGE_KEY_USER_DATA_PREFIX + userId, JSON.stringify(data));
+        localStorage.setItem(STORAGE_KEY_DATA_PREFIX + userId, JSON.stringify(data));
       } catch (e) {
         console.error('데이터 저장 오류:', e);
-        showToast('저장 공간이 부족하여 데이터를 저장하지 못했습니다.');
+        showToast('저장 공간 오류로 데이터를 기록하지 못했습니다.');
       }
     }
 
-    // ==========================================
-    // 3. 토스트 메시지 유틸리티 (alert 대체)
-    // ==========================================
-    function showToast(message) {
+    // 사용자의 최신 체중 반환 (없으면 null)
+    function getLatestWeight(data) {
+      if (!data.records || data.records.length === 0) return null;
+      const sorted = [...data.records].sort((a, b) => a.date.localeCompare(b.date));
+      return Number(sorted[sorted.length - 1].weight);
+    }
+
+    // 일일 권장 섭취 칼로리 계산 (목표 체중·기간 설정 시 7,700kcal 역산 연동)
+    function getRecommendedDailyCalories(data) {
+      const latestW = getLatestWeight(data);
+      const bmr = calculateBMR(latestW || 65, data.profile.height, data.profile.age, data.profile.gender);
+      const maintenance = Math.round(bmr * 1.25); // 일상 활동 포함 유지 칼로리
+
+      if (data.goal.targetWeight && data.goal.targetDate && latestW) {
+        const today = getTodayDateStr();
+        const diffDays = Math.max(1, Math.round((parseDateStr(data.goal.targetDate) - parseDateStr(today)) / 86400000));
+        const weightDelta = latestW - Number(data.goal.targetWeight); // 감량해야 할 kg
+        const dailyCalorieAdjust = Math.round((weightDelta * 7700) / diffDays);
+        const recommended = Math.max(1100, maintenance - dailyCalorieAdjust);
+        return {
+          recommended,
+          maintenance,
+          dailyDeficit: dailyCalorieAdjust,
+          diffDays,
+          isGoalSynced: true,
+        };
+      }
+
+      return {
+        recommended: maintenance,
+        maintenance,
+        dailyDeficit: 0,
+        diffDays: 0,
+        isGoalSynced: false,
+      };
+    }
+
+    // =========================================================================
+    // 5. 토스트 알림 유틸리티
+    // =========================================================================
+    function showToast(msg) {
       const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = 'bg-espresso text-cream text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg border border-[#5A4432] transition-all duration-300 opacity-0 translate-y-2';
-      toast.textContent = message;
-      container.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove('opacity-0', 'translate-y-2');
-      });
-
+      const el = document.createElement('div');
+      el.className = 'bg-espresso text-cream text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg border border-[#6B4F37] transition-all duration-300 opacity-0 translate-y-2';
+      el.textContent = msg;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
       setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 300);
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
       }, 2400);
     }
 
-    // ==========================================
-    // 4. 프라이버시 보호형 사용자 선택기 로직
-    // ==========================================
+    // =========================================================================
+    // 6. 프라이버시 보호형 사용자 선택 & 잠금 & 탭 전환
+    // =========================================================================
     function renderUserSelector() {
       const initialSpan = document.getElementById('selectedUserInitial');
       const optionList = document.getElementById('userOptionList');
-      const lockBtn = document.getElementById('lockPrivacyBtn');
       const lockedScreen = document.getElementById('lockedScreen');
       const dashboardContent = document.getElementById('dashboardContent');
+      const mainTabNav = document.getElementById('mainTabNav');
+      const headerActionGroup = document.getElementById('headerActionGroup');
 
-      // 상단 알약 버튼에는 선택된 본인 이니셜만 표시 (체중 절대 미표시)
       if (currentUser) {
+        // 상단 바에는 오직 선택된 본인의 이니셜만 표시 (체중 절대 미표시)
         initialSpan.textContent = currentUser;
-        lockBtn.classList.remove('hidden');
         lockedScreen.classList.add('hidden');
         dashboardContent.classList.remove('hidden');
-        document.getElementById('dashboardUserGreeting').textContent = currentUser;
+        mainTabNav.classList.remove('hidden');
+        headerActionGroup.classList.remove('hidden');
+        document.getElementById('tab1UserBadge').textContent = currentUser;
       } else {
         initialSpan.textContent = '사용자 선택';
-        lockBtn.classList.add('hidden');
         lockedScreen.classList.remove('hidden');
         dashboardContent.classList.add('hidden');
+        mainTabNav.classList.add('hidden');
+        headerActionGroup.classList.add('hidden');
       }
 
-      // 드롭다운 목록에는 현재 선택된 본인을 제외한 가족 이니셜만 생성
-      const otherUsers = FAMILY_USERS.filter((u) => u !== currentUser);
-      optionList.innerHTML = otherUsers
+      // 드롭다운에는 본인을 제외한 나머지 가족 이니셜만 렌더링
+      const others = FAMILY_USERS.filter((u) => u !== currentUser);
+      optionList.innerHTML = others
         .map(
           (u) => `
           <button
@@ -627,13 +1190,10 @@
 
     function toggleUserDropdown() {
       const menu = document.getElementById('userDropdownMenu');
-      const btn = document.getElementById('userSelectorBtn');
       const chevron = document.getElementById('dropdownChevron');
       const isHidden = menu.classList.contains('hidden');
-
       if (isHidden) {
         menu.classList.remove('hidden');
-        btn.setAttribute('aria-expanded', 'true');
         chevron.classList.add('rotate-180');
       } else {
         closeUserDropdown();
@@ -641,30 +1201,24 @@
     }
 
     function closeUserDropdown() {
-      const menu = document.getElementById('userDropdownMenu');
-      const btn = document.getElementById('userSelectorBtn');
-      const chevron = document.getElementById('dropdownChevron');
-      menu.classList.add('hidden');
-      btn.setAttribute('aria-expanded', 'false');
-      chevron.classList.remove('rotate-180');
+      document.getElementById('userDropdownMenu').classList.add('hidden');
+      document.getElementById('dropdownChevron').classList.remove('rotate-180');
     }
 
-    // 바깥 영역 클릭 시 드롭다운 닫기
     document.addEventListener('click', (e) => {
       const container = document.getElementById('userDropdownContainer');
-      if (container && !container.contains(e.target)) {
-        closeUserDropdown();
-      }
+      if (container && !container.contains(e.target)) closeUserDropdown();
     });
 
     function selectUser(userId) {
       if (!FAMILY_USERS.includes(userId)) return;
       currentUser = userId;
       localStorage.setItem(STORAGE_KEY_ACTIVE_USER, userId);
+      activeDietDate = getTodayDateStr();
       closeUserDropdown();
       renderUserSelector();
-      renderAllDashboardSections();
-      showToast(`${userId}님의 개인 대시보드로 전환되었습니다.`);
+      switchTab(activeTab);
+      showToast(`${userId}님 계정이 선택되었습니다.`);
     }
 
     function lockProfile() {
@@ -676,42 +1230,170 @@
       }
       closeUserDropdown();
       renderUserSelector();
-      showToast('화면이 잠금 처리되었습니다.');
+      showToast('개인 기록 화면이 잠금 처리되었습니다.');
     }
 
-    // ==========================================
-    // 5. 전체 대시보드 렌더링
-    // ==========================================
-    function renderAllDashboardSections() {
-      if (!currentUser) return;
-      renderFastingSection();
-      renderDietSection();
-      renderWeightSection();
-    }
-
-    // ==========================================
-    // 6. 간헐적 단식 트래커 로직
-    // ==========================================
-    function renderFastingSection() {
-      const data = loadUserData(currentUser);
-      const { planHours, isCustom, isRunning, startTime } = data.fasting;
-
-      // 플랜 버튼 활성화 스타일 업데이트
-      document.querySelectorAll('.plan-btn').forEach((btn) => {
-        const planAttr = btn.getAttribute('data-plan');
-        const isActive = isCustom ? planAttr === 'custom' : Number(planAttr) === planHours;
-        if (isActive) {
-          btn.className = 'plan-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-terracotta text-white shadow-sm transition';
+    function switchTab(tabId) {
+      activeTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        if (btn.getAttribute('data-tab') === tabId) {
+          btn.className = 'tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-terracotta text-white shadow-sm whitespace-nowrap transition';
         } else {
-          btn.className = 'plan-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-mutedText hover:text-warmText transition';
+          btn.className = 'tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-mutedText hover:text-warmText whitespace-nowrap transition';
         }
       });
 
-      document.getElementById('fastingTargetLabel').textContent = `목표 ${planHours}시간`;
+      document.getElementById('tab1View').classList.toggle('hidden', tabId !== 'tab1');
+      document.getElementById('tab2View').classList.toggle('hidden', tabId !== 'tab2');
+      document.getElementById('tab3View').classList.toggle('hidden', tabId !== 'tab3');
 
+      if (!currentUser) return;
+      if (tabId === 'tab1') renderTab1();
+      if (tabId === 'tab2') renderTab2();
+      if (tabId === 'tab3') renderTab3();
+    }
+
+    // =========================================================================
+    // 7. 신체 정보 / BMR 설정 모달
+    // =========================================================================
+    function openProfileModal() {
+      if (!currentUser) return;
+      const data = loadUserData(currentUser);
+      document.getElementById('modalUserInitial').textContent = currentUser;
+      document.getElementById('profileHeightInput').value = data.profile.height;
+      document.getElementById('profileAgeInput').value = data.profile.age;
+      const radios = document.querySelectorAll('input[name="profileGender"]');
+      radios.forEach((r) => (r.checked = r.value === data.profile.gender));
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    function saveUserProfileSettings(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const gender = document.querySelector('input[name="profileGender"]:checked')?.value || 'M';
+      const height = Number(document.getElementById('profileHeightInput').value);
+      const age = Number(document.getElementById('profileAgeInput').value);
+
+      const data = loadUserData(currentUser);
+      data.profile = { gender, height, age };
+      saveUserData(currentUser, data);
+      closeProfileModal();
+      switchTab(activeTab);
+      showToast('신체 정보 및 기초대사량(BMR) 기준이 업데이트되었습니다.');
+    }
+
+    // =========================================================================
+    // 8. TAB 1: 식단 & 단식 (칼로리 DB 포함) 렌더링 및 동작
+    // =========================================================================
+    function renderTab1() {
+      const data = loadUserData(currentUser);
+      const today = getTodayDateStr();
+
+      // 날짜 바 업데이트
+      const dateInput = document.getElementById('activeDietDateInput');
+      dateInput.value = activeDietDate;
+      document.getElementById('backToTodayBtn').classList.toggle('hidden', activeDietDate === today);
+
+      // 해당 날짜 단식 달성 버튼 상태
+      const isAchieved = data.fasting.achievedDates.includes(activeDietDate);
+      const achieveBtn = document.getElementById('fastingAchievedBadgeBtn');
+      const achieveText = document.getElementById('fastingAchievedBtnText');
+      if (isAchieved) {
+        achieveBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold transition';
+        achieveText.textContent = '단식 목표 달성 완료 ✓';
+      } else {
+        achieveBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sandCard hover:bg-sandHover border border-sandBorder text-warmText text-xs font-semibold transition';
+        achieveText.textContent = '단식 목표 달성 체크';
+      }
+
+      // 1) 단식 타이머 렌더링
+      renderFastingWidget(data);
+
+      // 2) 일일 권장 섭취 칼로리 요약 렌더링
+      const calInfo = getRecommendedDailyCalories(data);
+      const dayMeals = data.diet.meals.filter((m) => m.date === activeDietDate);
+      const intake = dayMeals.reduce((sum, item) => sum + Number(item.calories || 0), 0);
+      const remain = calInfo.recommended - intake;
+      const pct = calInfo.recommended > 0 ? Math.round((intake / calInfo.recommended) * 100) : 0;
+
+      document.getElementById('summaryGoalCal').textContent = calInfo.recommended.toLocaleString();
+      document.getElementById('summaryIntakeCal').textContent = intake.toLocaleString();
+
+      const remainEl = document.getElementById('summaryRemainCal');
+      const remainWrap = document.getElementById('summaryRemainWrap');
+      if (remain >= 0) {
+        remainEl.textContent = remain.toLocaleString();
+        remainWrap.className = 'text-base sm:text-lg font-bold text-emerald-700';
+      } else {
+        remainEl.textContent = `${Math.abs(remain).toLocaleString()} 초과`;
+        remainWrap.className = 'text-base sm:text-lg font-bold text-red-600';
+      }
+
+      document.getElementById('caloriePercentText').textContent = `${pct}%`;
+      const bar = document.getElementById('calorieProgressBar');
+      bar.style.width = `${Math.min(100, pct)}%`;
+      bar.className = pct > 100 ? 'progress-fill h-full bg-red-500 rounded-full' : 'progress-fill h-full bg-terracotta rounded-full';
+
+      const syncBadge = document.getElementById('calorieSyncBadge');
+      const syncDesc = document.getElementById('goalSyncDescription');
+      if (calInfo.isGoalSynced) {
+        syncBadge.textContent = '🎯 목표 역산 적용됨';
+        syncBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-terracotta/15 text-terracotta border border-terracotta/30';
+        syncDesc.textContent = `유지 ${calInfo.maintenance.toLocaleString()}kcal에서 일일 ${calInfo.dailyDeficit >= 0 ? '-' : '+'}${Math.abs(calInfo.dailyDeficit).toLocaleString()}kcal 반영됨`;
+      } else {
+        syncBadge.textContent = '기본 유지 칼로리 기준';
+        syncBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sandCard text-mutedText border border-sandBorder';
+        syncDesc.textContent = '탭 2에서 목표 체중·기간을 설정하면 권장 칼로리가 자동 역산됩니다.';
+      }
+
+      // 3) 식단 리스트 렌더링
+      renderDayMealList(dayMeals);
+    }
+
+    function changeActiveDietDate(newDate) {
+      if (!newDate) return;
+      activeDietDate = newDate;
+      renderTab1();
+    }
+
+    function resetDietDateToToday() {
+      activeDietDate = getTodayDateStr();
+      renderTab1();
+    }
+
+    function toggleFastingAchievedForActiveDate() {
+      if (!currentUser) return;
+      const data = loadUserData(currentUser);
+      const idx = data.fasting.achievedDates.indexOf(activeDietDate);
+      if (idx >= 0) {
+        data.fasting.achievedDates.splice(idx, 1);
+        showToast(`${activeDietDate} 단식 목표 달성 표시가 해제되었습니다.`);
+      } else {
+        data.fasting.achievedDates.push(activeDietDate);
+        showToast(`${activeDietDate} 단식 목표 달성(●)이 기록되었습니다.`);
+      }
+      saveUserData(currentUser, data);
+      renderTab1();
+    }
+
+    function renderFastingWidget(data) {
+      const { planHours, isCustom, isRunning, startTime } = data.fasting;
+      document.querySelectorAll('.plan-btn').forEach((btn) => {
+        const p = btn.getAttribute('data-plan');
+        const active = isCustom ? p === 'custom' : Number(p) === planHours;
+        btn.className = active
+          ? 'plan-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta text-white shadow-xs transition'
+          : 'plan-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-mutedText hover:text-warmText transition';
+      });
+
+      document.getElementById('fastingTargetLabel').textContent = `목표 ${planHours}시간`;
       const startBtn = document.getElementById('startFastingBtn');
       const stopBtn = document.getElementById('stopFastingBtn');
-      const statusDot = document.getElementById('fastingStatusDot');
+      const dot = document.getElementById('fastingStatusDot');
       const statusText = document.getElementById('fastingStatusText');
       const subInfo = document.getElementById('fastingSubInfo');
 
@@ -723,21 +1405,17 @@
       if (isRunning && startTime) {
         startBtn.classList.add('hidden');
         stopBtn.classList.remove('hidden');
-        statusDot.className = 'w-2 h-2 rounded-full bg-terracotta animate-pulse';
+        dot.className = 'w-2 h-2 rounded-full bg-terracotta animate-pulse';
         statusText.textContent = '단식 진행 중';
-
-        const startDate = new Date(startTime);
-        const startStr = `${String(startDate.getHours()).padStart(2, '0')}:${String(startDate.getMinutes()).padStart(2, '0')}`;
-        const endDate = new Date(startTime + planHours * 3600 * 1000);
-        const endStr = `${String(endDate.getHours()).padStart(2, '0')}:${String(endDate.getMinutes()).padStart(2, '0')}`;
-        subInfo.textContent = `시작 시각 ${startStr} → 목표 종료 ${endStr}`;
-
+        const sD = new Date(startTime);
+        const eD = new Date(startTime + planHours * 3600000);
+        subInfo.textContent = `시작 ${String(sD.getHours()).padStart(2, '0')}:${String(sD.getMinutes()).padStart(2, '0')} → 목표 ${String(eD.getHours()).padStart(2, '0')}:${String(eD.getMinutes()).padStart(2, '0')}`;
         updateFastingTick();
         fastingTimerInterval = setInterval(updateFastingTick, 1000);
       } else {
         startBtn.classList.remove('hidden');
         stopBtn.classList.add('hidden');
-        statusDot.className = 'w-2 h-2 rounded-full bg-stone-400';
+        dot.className = 'w-2 h-2 rounded-full bg-stone-400';
         statusText.textContent = '단식 대기 중';
         subInfo.textContent = '단식 시작 버튼을 누르면 실시간 경과 시간이 측정됩니다.';
         document.getElementById('fastingTimerDisplay').textContent = '00:00:00';
@@ -753,31 +1431,23 @@
       const { planHours, isRunning, startTime } = data.fasting;
       if (!isRunning || !startTime) return;
 
-      const now = Date.now();
-      const elapsedMs = Math.max(0, now - startTime);
-      const targetMs = planHours * 3600 * 1000;
+      const elapsed = Math.max(0, Date.now() - startTime);
+      const target = planHours * 3600000;
+      const totalSec = Math.floor(elapsed / 1000);
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
 
-      // 경과 시:분:초
-      const totalSec = Math.floor(elapsedMs / 1000);
-      const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
-      const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
-      const secs = String(totalSec % 60).padStart(2, '0');
-      document.getElementById('fastingTimerDisplay').textContent = `${hrs}:${mins}:${secs}`;
+      document.getElementById('fastingTimerDisplay').textContent = `${h}:${m}:${s}`;
+      const rawPct = (elapsed / target) * 100;
+      document.getElementById('fastingPercentText').textContent = `${Math.floor(rawPct)}%`;
+      document.getElementById('fastingProgressBar').style.width = `${Math.min(100, Math.floor(rawPct))}%`;
 
-      // 진행률
-      const rawPercent = (elapsedMs / targetMs) * 100;
-      const clampedPercent = Math.min(100, Math.floor(rawPercent));
-      document.getElementById('fastingPercentText').textContent = `${Math.floor(rawPercent)}%`;
-      document.getElementById('fastingProgressBar').style.width = `${clampedPercent}%`;
-
-      // 남은 시간
-      if (elapsedMs >= targetMs) {
-        document.getElementById('fastingRemainingText').textContent = '🎉 목표 단식 시간을 달성했습니다!';
+      if (elapsed >= target) {
+        document.getElementById('fastingRemainingText').textContent = '🎉 목표 달성! 종료 시 달력에 자동 반영';
       } else {
-        const remainSec = Math.ceil((targetMs - elapsedMs) / 1000);
-        const remH = Math.floor(remainSec / 3600);
-        const remM = Math.floor((remainSec % 3600) / 60);
-        document.getElementById('fastingRemainingText').textContent = `남은 시간: ${remH}시간 ${remM}분`;
+        const remSec = Math.ceil((target - elapsed) / 1000);
+        document.getElementById('fastingRemainingText').textContent = `남은 시간: ${Math.floor(remSec / 3600)}시간 ${Math.floor((remSec % 3600) / 60)}분`;
       }
     }
 
@@ -788,20 +1458,18 @@
       data.fasting.planHours = hours;
       data.fasting.isCustom = false;
       saveUserData(currentUser, data);
-      renderFastingSection();
+      renderFastingWidget(data);
     }
 
     function openCustomPlanInput() {
-      const box = document.getElementById('customPlanBox');
-      box.classList.toggle('hidden');
-      document.getElementById('customHoursInput').focus();
+      document.getElementById('customPlanBox').classList.toggle('hidden');
     }
 
     function applyCustomFastingPlan() {
       if (!currentUser) return;
       const val = Number(document.getElementById('customHoursInput').value);
       if (!val || val < 1 || val > 72) {
-        showToast('1시간에서 72시간 사이의 숫자를 입력해주세요.');
+        showToast('1~72시간 사이로 입력해주세요.');
         return;
       }
       const data = loadUserData(currentUser);
@@ -809,8 +1477,7 @@
       data.fasting.isCustom = true;
       saveUserData(currentUser, data);
       document.getElementById('customPlanBox').classList.add('hidden');
-      renderFastingSection();
-      showToast(`목표 단식 시간이 ${val}시간으로 설정되었습니다.`);
+      renderFastingWidget(data);
     }
 
     function startFasting() {
@@ -819,157 +1486,133 @@
       data.fasting.isRunning = true;
       data.fasting.startTime = Date.now();
       saveUserData(currentUser, data);
-      renderFastingSection();
-      showToast('간헐적 단식 타이머가 시작되었습니다.');
+      renderFastingWidget(data);
+      showToast('간헐적 단식을 시작했습니다.');
     }
 
     function stopFasting() {
       if (!currentUser) return;
       const data = loadUserData(currentUser);
+      const elapsed = Date.now() - (data.fasting.startTime || Date.now());
+      const target = data.fasting.planHours * 3600000;
+      const today = getTodayDateStr();
+
       data.fasting.isRunning = false;
       data.fasting.startTime = null;
+
+      if (elapsed >= target && !data.fasting.achievedDates.includes(today)) {
+        data.fasting.achievedDates.push(today);
+        showToast('단식 목표 달성! 달력에 초록색 배지가 기록되었습니다.');
+      } else {
+        showToast('단식 타이머가 종료되었습니다.');
+      }
       saveUserData(currentUser, data);
-      renderFastingSection();
-      showToast('단식이 종료되었습니다. 수고하셨습니다!');
+      renderTab1();
     }
 
-    // ==========================================
-    // 7. 일일 칼로리 & 식단 기록 로직
-    // ==========================================
-    function renderDietSection() {
-      const data = loadUserData(currentUser);
-      const today = getTodayDateStr();
-      const goal = data.diet.dailyGoal || 2000;
+    // 한국 음식 칼로리 DB 검색 & 자동완성
+    function filterDbCategory(cat) {
+      selectedDbCategory = cat;
+      document.querySelectorAll('.db-cat-btn').forEach((btn) => {
+        if (btn.getAttribute('data-dbcat') === cat) {
+          btn.className = 'db-cat-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-espresso text-white';
+        } else {
+          btn.className = 'db-cat-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sandCard text-warmText border border-sandBorder';
+        }
+      });
+      handleFoodDbSearch(document.getElementById('foodDbSearchInput').value);
+    }
 
-      // 목표 입력칸 동기화
-      document.getElementById('calorieGoalInput').value = goal;
+    function handleFoodDbSearch(query) {
+      const q = (query || '').trim().toLowerCase();
+      const dropdown = document.getElementById('foodDbResultsDropdown');
+      const clearBtn = document.getElementById('clearFoodSearchBtn');
 
-      // 오늘 날짜의 식단만 필터링
-      const todayMeals = data.diet.meals.filter((m) => m.date === today);
-      const totalIntake = todayMeals.reduce((acc, item) => acc + Number(item.calories || 0), 0);
-      const remain = goal - totalIntake;
-      const percent = goal > 0 ? Math.round((totalIntake / goal) * 100) : 0;
+      clearBtn.classList.toggle('hidden', q.length === 0);
 
-      document.getElementById('summaryGoalCal').textContent = goal.toLocaleString();
-      document.getElementById('summaryIntakeCal').textContent = totalIntake.toLocaleString();
-
-      const remainEl = document.getElementById('summaryRemainCal');
-      const remainWrap = document.getElementById('summaryRemainWrap');
-      if (remain >= 0) {
-        remainEl.textContent = remain.toLocaleString();
-        remainWrap.className = 'text-base sm:text-lg font-bold text-emerald-700';
-      } else {
-        remainEl.textContent = `${Math.abs(remain).toLocaleString()} 초과`;
-        remainWrap.className = 'text-base sm:text-lg font-bold text-red-600';
+      let matches = KOREAN_FOOD_DB;
+      if (selectedDbCategory !== '전체') {
+        matches = matches.filter((f) => f.cat === selectedDbCategory);
+      }
+      if (q.length > 0) {
+        matches = matches.filter((f) => f.name.toLowerCase().includes(q));
       }
 
-      document.getElementById('caloriePercentText').textContent = `${percent}%`;
-      const bar = document.getElementById('calorieProgressBar');
-      bar.style.width = `${Math.min(100, percent)}%`;
-      bar.className = percent > 100
-        ? 'progress-fill h-full bg-red-500 rounded-full'
-        : 'progress-fill h-full bg-terracotta rounded-full';
-
-      // 식단 리스트 렌더링
-      const container = document.getElementById('mealListContainer');
-      if (todayMeals.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-8 bg-cream/60 rounded-2xl border border-dashed border-sandBorder">
-            <p class="text-xs sm:text-sm text-mutedText">오늘 기록된 식단이 없습니다. 위 입력창에서 첫 식사를 기록해보세요.</p>
-          </div>
-        `;
+      if (q.length === 0 && selectedDbCategory === '전체') {
+        dropdown.classList.add('hidden');
         return;
       }
 
-      const categoryIcons = {
-        아침: '🌅',
-        점심: '☀️',
-        저녁: '🌙',
-        간식: '🍎',
-      };
+      if (matches.length === 0) {
+        dropdown.innerHTML = `<div class="px-4 py-3 text-xs text-mutedText">검색 결과가 없습니다. 아래 입력창에서 음식명과 칼로리를 직접 입력해주세요.</div>`;
+        dropdown.classList.remove('hidden');
+        return;
+      }
 
-      container.innerHTML = todayMeals
-        .slice()
-        .reverse()
+      dropdown.innerHTML = matches
+        .slice(0, 25)
         .map(
-          (meal) => `
-          <div class="flex items-center justify-between gap-3 bg-cream hover:bg-sandCard/60 border border-sandBorder/80 rounded-2xl px-4 py-3 transition">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="px-2.5 py-1 rounded-xl bg-white border border-sandBorder text-xs font-semibold text-warmText shrink-0">
-                ${categoryIcons[meal.category] || '🍽️'} ${meal.category}
-              </span>
-              <div class="min-w-0">
-                <div class="text-sm font-semibold text-warmText truncate">${escapeHtml(meal.name)}</div>
-                <div class="text-[11px] text-mutedText">${meal.time}</div>
-              </div>
+          (item) => `
+          <button
+            type="button"
+            onclick="selectFoodFromDb('${escapeHtml(item.name)}', ${item.kcal})"
+            class="w-full text-left px-4 py-2.5 hover:bg-sandCard/70 flex items-center justify-between gap-2 transition"
+          >
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-sandCard text-mutedText shrink-0">${item.cat}</span>
+              <span class="text-xs sm:text-sm font-medium text-warmText truncate">${escapeHtml(item.name)}</span>
             </div>
-            <div class="flex items-center gap-3 shrink-0">
-              <span class="text-sm font-bold text-terracotta">${Number(meal.calories).toLocaleString()} kcal</span>
-              <button
-                type="button"
-                onclick="deleteMealEntry('${meal.id}')"
-                title="삭제"
-                class="p-1.5 rounded-lg text-mutedText hover:text-red-600 hover:bg-white transition"
-              >
-                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M8.75 1A2.75 2.75 0 006 3.75v.443c-.795.077-1.584.176-2.365.298a.75.75 0 10.23 1.482l.149-.022.841 10.518A2.75 2.75 0 007.596 19h4.807a2.75 2.75 0 002.742-2.53l.841-10.52.149.023a.75.75 0 00.23-1.482A41.03 41.03 0 0014 4.193V3.75A2.75 2.75 0 0011.25 1h-2.5zM10 4c.84 0 1.673.025 2.5.075V3.75c0-.69-.56-1.25-1.25-1.25h-2.5c-.69 0-1.25.56-1.25 1.25v.325C8.327 4.025 9.16 4 10 4zM8.58 7.72a.75.75 0 00-1.5.06l.3 7.5a.75.75 0 101.5-.06l-.3-7.5zm4.34.06a.75.75 0 10-1.5-.06l-.3 7.5a.75.75 0 101.5.06l.3-7.5z" clip-rule="evenodd" />
-                </svg>
-              </button>
-            </div>
-          </div>
+            <span class="text-xs sm:text-sm font-bold text-terracotta shrink-0">${item.kcal} kcal</span>
+          </button>
         `
         )
         .join('');
+      dropdown.classList.remove('hidden');
     }
 
-    function updateCalorieGoal() {
-      if (!currentUser) return;
-      const val = Number(document.getElementById('calorieGoalInput').value);
-      if (!val || val < 300) {
-        showToast('올바른 목표 칼로리를 입력해주세요.');
-        return;
-      }
-      const data = loadUserData(currentUser);
-      data.diet.dailyGoal = val;
-      saveUserData(currentUser, data);
-      renderDietSection();
-      showToast(`일일 목표 칼로리가 ${val.toLocaleString()} kcal로 변경되었습니다.`);
+    function selectFoodFromDb(name, kcal) {
+      document.getElementById('mealName').value = name;
+      document.getElementById('mealCalories').value = kcal;
+      document.getElementById('foodDbResultsDropdown').classList.add('hidden');
+      showToast(`'${name}' (${kcal} kcal) 선택됨 — 식단 추가 버튼을 누르세요.`);
+    }
+
+    function clearFoodDbSearch() {
+      document.getElementById('foodDbSearchInput').value = '';
+      document.getElementById('clearFoodSearchBtn').classList.add('hidden');
+      document.getElementById('foodDbResultsDropdown').classList.add('hidden');
     }
 
     function addMealEntry(e) {
       e.preventDefault();
       if (!currentUser) return;
-
       const category = document.getElementById('mealCategory').value;
       const nameInput = document.getElementById('mealName');
       const calInput = document.getElementById('mealCalories');
 
       const name = nameInput.value.trim();
       const calories = Number(calInput.value);
-
-      if (!name || !calories || calories <= 0) {
-        showToast('음식명과 칼로리를 정확히 입력해주세요.');
-        return;
-      }
+      if (!name || !calories || calories <= 0) return;
 
       const now = new Date();
       const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
       const data = loadUserData(currentUser);
       data.diet.meals.push({
-        id: 'meal_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        date: getTodayDateStr(),
+        id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        date: activeDietDate,
         category,
         name,
         calories,
         time: timeStr,
       });
-
       saveUserData(currentUser, data);
+
       nameInput.value = '';
       calInput.value = '';
-      renderDietSection();
-      showToast(`${category} 식단(${calories} kcal)이 추가되었습니다.`);
+      clearFoodDbSearch();
+      renderTab1();
+      showToast(`${activeDietDate} ${category} 식단이 추가되었습니다.`);
     }
 
     function deleteMealEntry(mealId) {
@@ -977,120 +1620,288 @@
       const data = loadUserData(currentUser);
       data.diet.meals = data.diet.meals.filter((m) => m.id !== mealId);
       saveUserData(currentUser, data);
-      renderDietSection();
+      renderTab1();
       showToast('식단 항목이 삭제되었습니다.');
     }
 
-    // ==========================================
-    // 8. 체중 목표 관리 & 미니 차트 로직
-    // ==========================================
-    function renderWeightSection() {
-      const data = loadUserData(currentUser);
-      const { targetWeight, logs } = data.weight;
-
-      const latestLog = logs.length > 0 ? logs[logs.length - 1] : null;
-      const currentW = latestLog ? Number(latestLog.weight) : null;
-
-      document.getElementById('displayCurrentWeight').textContent =
-        currentW !== null ? `${currentW.toFixed(1)} kg` : '미입력';
-
-      document.getElementById('displayTargetWeight').textContent =
-        targetWeight !== null ? `${Number(targetWeight).toFixed(1)} kg` : '미설정';
-
-      if (targetWeight !== null) {
-        document.getElementById('targetWeightInput').value = Number(targetWeight).toFixed(1);
-      } else {
-        document.getElementById('targetWeightInput').value = '';
+    function renderDayMealList(meals) {
+      const container = document.getElementById('mealListContainer');
+      if (!meals || meals.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 bg-sandCard/40 rounded-2xl border border-dashed border-sandBorder">
+            <p class="text-xs sm:text-sm text-mutedText">${activeDietDate}에 기록된 식단이 없습니다. 위 DB 검색이나 직접 입력으로 추가해보세요.</p>
+          </div>
+        `;
+        return;
       }
 
-      const diffEl = document.getElementById('displayWeightDiff');
-      if (currentW !== null && targetWeight !== null) {
-        const diff = currentW - Number(targetWeight);
-        if (Math.abs(diff) < 0.05) {
-          diffEl.textContent = '🎉 목표 달성!';
-          diffEl.className = 'text-xl sm:text-2xl font-bold text-emerald-700';
-        } else if (diff > 0) {
-          diffEl.textContent = `-${diff.toFixed(1)} kg 필요`;
-          diffEl.className = 'text-xl sm:text-2xl font-bold text-terracotta';
+      const icons = { 아침: '🌅', 점심: '☀️', 저녁: '🌙', 간식: '🍎' };
+      container.innerHTML = meals
+        .slice()
+        .reverse()
+        .map(
+          (m) => `
+          <div class="flex items-center justify-between gap-3 bg-sandCard/60 hover:bg-sandCard border border-sandBorder rounded-2xl px-4 py-3 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-sandBorder text-xs font-semibold text-warmText shrink-0">
+                ${icons[m.category] || '🍽️'} ${m.category}
+              </span>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-warmText truncate">${escapeHtml(m.name)}</div>
+                <div class="text-[11px] text-mutedText">${m.time}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="text-sm font-bold text-terracotta">${Number(m.calories).toLocaleString()} kcal</span>
+              <button type="button" onclick="deleteMealEntry('${m.id}')" class="p-1.5 rounded-lg text-mutedText hover:text-red-600 hover:bg-white transition" title="삭제">
+                ✕
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // 9. TAB 2: 체중 & 걷기 소모 · 최근 7일 칼로리 수지
+    // =========================================================================
+    function renderTab2() {
+      const data = loadUserData(currentUser);
+      const today = getTodayDateStr();
+      const latestW = getLatestWeight(data);
+
+      // 1) 상단 목표 체중 & 기간 설정 영역
+      const goalWInput = document.getElementById('goalTargetWeightInput');
+      const goalDInput = document.getElementById('goalTargetDateInput');
+      const goalBadge = document.getElementById('goalStatusBadge');
+      const goalBanner = document.getElementById('goalCalculationBanner');
+
+      if (data.goal.targetWeight && data.goal.targetDate) {
+        goalWInput.value = Number(data.goal.targetWeight).toFixed(1);
+        goalDInput.value = data.goal.targetDate;
+        const calInfo = getRecommendedDailyCalories(data);
+
+        goalBadge.textContent = `목표 ${Number(data.goal.targetWeight).toFixed(1)}kg · D-${calInfo.diffDays}`;
+        goalBadge.className = 'px-3 py-1 rounded-full bg-terracotta text-white text-xs font-bold';
+
+        if (latestW) {
+          const diffW = latestW - Number(data.goal.targetWeight);
+          goalBanner.innerHTML = `
+            현재 체중 <strong>${latestW.toFixed(1)}kg</strong> → 목표 <strong>${Number(data.goal.targetWeight).toFixed(1)}kg</strong> (${diffW >= 0 ? `-${diffW.toFixed(1)}kg 감량` : `+${Math.abs(diffW).toFixed(1)}kg 증량`}) ·
+            일일 목표 칼로리 차이 <strong class="text-terracotta">${calInfo.dailyDeficit >= 0 ? '-' : '+'}${Math.abs(calInfo.dailyDeficit).toLocaleString()} kcal</strong> →
+            탭 1 권장 섭취량 <strong class="text-warmText">${calInfo.recommended.toLocaleString()} kcal/일</strong> 자동 반영됨
+          `;
         } else {
-          diffEl.textContent = `+${Math.abs(diff).toFixed(1)} kg 증량 필요`;
-          diffEl.className = 'text-xl sm:text-2xl font-bold text-espresso';
+          goalBanner.textContent = '아래에서 현재 체중을 1회 이상 기록하면 일일 권장 섭취 칼로리가 자동 계산됩니다.';
         }
       } else {
-        diffEl.textContent = '-';
-        diffEl.className = 'text-2xl font-bold text-espresso';
+        goalWInput.value = '';
+        goalDInput.value = '';
+        goalBadge.textContent = '목표 미설정';
+        goalBadge.className = 'px-3 py-1 rounded-full bg-sandCard border border-sandBorder text-xs font-semibold text-mutedText';
+        goalBanner.textContent = '목표 체중과 달성일을 입력하면 하루 감량 칼로리와 목표 가이드선이 그래프에 표시됩니다.';
       }
 
-      renderWeightMiniChart(logs, targetWeight);
-      renderWeightLogList(logs);
+      // 2) 좌측 체중 & 걷기 소모 기록 폼 기본값 & 3대 신체 지표
+      const recordDateEl = document.getElementById('weightRecordDateInput');
+      if (!recordDateEl.value) recordDateEl.value = today;
+      selectConditionMemo(selectedCondition);
+
+      document.getElementById('metricLatestWeight').textContent = latestW ? `${latestW.toFixed(1)} kg` : '- kg';
+
+      const bmiInfo = calculateBMIInfo(latestW, data.profile.height);
+      document.getElementById('metricBmiValue').textContent = bmiInfo.bmi ? bmiInfo.bmi.toFixed(1) : '-';
+      const bmiBadge = document.getElementById('metricBmiBadge');
+      bmiBadge.textContent = bmiInfo.label;
+      bmiBadge.className = `text-[10px] font-bold px-1.5 py-0.5 rounded-md ${bmiInfo.badgeClass}`;
+
+      const bmr = calculateBMR(latestW || 65, data.profile.height, data.profile.age, data.profile.gender);
+      document.getElementById('metricBmrValue').textContent = `${bmr.toLocaleString()} kcal`;
+
+      // 3) 우측 최근 7일 칼로리 수지 & 체중 증감 계산
+      const last7Dates = [];
+      for (let i = 6; i >= 0; i--) {
+        last7Dates.push(addDaysToDateStr(today, -i));
+      }
+
+      // 7일 총 섭취 칼로리
+      const sevenDayMeals = data.diet.meals.filter((m) => last7Dates.includes(m.date));
+      const totalIntake7 = sevenDayMeals.reduce((sum, m) => sum + Number(m.calories || 0), 0);
+      const avgIntake7 = Math.round(totalIntake7 / 7);
+
+      // 7일 총 소모 (7일 BMR + 7일 걷기 소모 칼로리)
+      const sevenDayRecords = data.records.filter((r) => last7Dates.includes(r.date));
+      const totalWalkKm7 = sevenDayRecords.reduce((sum, r) => sum + Number(r.walkKm || 0), 0);
+      const totalWalkKcal7 = sevenDayRecords.reduce((sum, r) => sum + Number(r.walkKcal || 0), 0);
+      const totalBurn7 = bmr * 7 + totalWalkKcal7;
+
+      const diffCal7 = totalIntake7 - totalBurn7;
+      const theoreticalWeightChange = diffCal7 / 7700;
+
+      document.getElementById('sevenDayTotalIntake').textContent = `${totalIntake7.toLocaleString()} kcal`;
+      document.getElementById('sevenDayAvgIntake').textContent = `일평균 ${avgIntake7.toLocaleString()} kcal`;
+
+      document.getElementById('sevenDayTotalBurn').textContent = `${totalBurn7.toLocaleString()} kcal`;
+      document.getElementById('sevenDayWalkSummary').textContent = `총 걷기 ${totalWalkKm7.toFixed(1)} km (${totalWalkKcal7.toLocaleString()} kcal)`;
+
+      const diffCalEl = document.getElementById('sevenDayCalorieDiff');
+      diffCalEl.textContent = `${diffCal7 > 0 ? '+' : ''}${diffCal7.toLocaleString()} kcal`;
+      diffCalEl.className = diffCal7 <= 0 ? 'font-bold text-terracotta tabular-nums' : 'font-bold text-red-600 tabular-nums';
+
+      document.getElementById('sevenDayTheoreticalWeight').textContent = `${theoreticalWeightChange > 0 ? '+' : ''}${theoreticalWeightChange.toFixed(2)} kg`;
+
+      // 최근 7일 실제 체중 변화 (주간 체중 2회 이상 기록 시 표시)
+      const actualWeightEl = document.getElementById('sevenDayActualWeight');
+      const sorted7Records = [...sevenDayRecords].sort((a, b) => a.date.localeCompare(b.date));
+      if (sorted7Records.length >= 2) {
+        const firstW = Number(sorted7Records[0].weight);
+        const lastW = Number(sorted7Records[sorted7Records.length - 1].weight);
+        const delta = lastW - firstW;
+        actualWeightEl.textContent = `${delta > 0 ? '+' : ''}${delta.toFixed(1)} kg (${firstW.toFixed(1)} → ${lastW.toFixed(1)}kg)`;
+        actualWeightEl.className = delta <= 0 ? 'text-xs font-bold text-emerald-700' : 'text-xs font-bold text-red-600';
+      } else {
+        actualWeightEl.textContent = '주간 체중 2회 이상 기록 시 표시';
+        actualWeightEl.className = 'text-xs font-semibold text-mutedText';
+      }
+
+      // 4) 하단 체중 추세 그래프 & 기록 내역 렌더링
+      renderWeightTrendChart(data);
+      renderWeightActivityHistory(data);
     }
 
-    function saveTargetWeight(e) {
-      e.preventDefault();
+    function setQuickGoalWeeks(weeks) {
+      const targetDate = addDaysToDateStr(getTodayDateStr(), weeks * 7);
+      document.getElementById('goalTargetDateInput').value = targetDate;
+    }
+
+    function saveDietGoalPlan() {
       if (!currentUser) return;
-      const val = Number(document.getElementById('targetWeightInput').value);
-      if (!val || val < 20 || val > 300) {
-        showToast('올바른 목표 체중을 입력해주세요.');
+      const tw = Number(document.getElementById('goalTargetWeightInput').value);
+      const td = document.getElementById('goalTargetDateInput').value;
+      if (!tw || tw < 25 || tw > 250 || !td) {
+        showToast('목표 체중과 달성 기한을 모두 입력해주세요.');
         return;
       }
       const data = loadUserData(currentUser);
-      data.weight.targetWeight = Number(val.toFixed(1));
+      data.goal = { targetWeight: Number(tw.toFixed(1)), targetDate: td };
       saveUserData(currentUser, data);
-      renderWeightSection();
-      showToast('목표 체중이 저장되었습니다.');
+      renderTab2();
+      showToast('다이어트 목표가 저장되어 탭 1 권장 섭취량에 반영되었습니다.');
     }
 
-    function addWeightLog(e) {
-      e.preventDefault();
+    function clearDietGoalPlan() {
       if (!currentUser) return;
-      const input = document.getElementById('currentWeightInput');
-      const val = Number(input.value);
-      if (!val || val < 20 || val > 300) {
-        showToast('올바른 체중 수치를 입력해주세요.');
+      const data = loadUserData(currentUser);
+      data.goal = { targetWeight: null, targetDate: null };
+      saveUserData(currentUser, data);
+      renderTab2();
+      showToast('목표 설정이 해제되었습니다.');
+    }
+
+    // 걸음 수 <-> 거리(km) 자동 상호 환산 (성인 평균 보폭 약 0.72m 기준)
+    function syncWalkFromKm(kmVal) {
+      const km = Number(kmVal);
+      const stepsEl = document.getElementById('inputWalkSteps');
+      if (!km || km <= 0) {
+        stepsEl.value = '';
         return;
       }
+      stepsEl.value = Math.round((km * 1000) / 0.72);
+    }
 
-      const now = new Date();
-      const dateStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    function syncWalkFromSteps(stepsVal) {
+      const steps = Number(stepsVal);
+      const kmEl = document.getElementById('inputWalkKm');
+      if (!steps || steps <= 0) {
+        kmEl.value = '';
+        return;
+      }
+      kmEl.value = ((steps * 0.72) / 1000).toFixed(1);
+    }
 
-      const data = loadUserData(currentUser);
-      data.weight.logs.push({
-        id: 'w_' + Date.now(),
-        dateStr,
-        timestamp: Date.now(),
-        weight: Number(val.toFixed(1)),
+    function selectConditionMemo(cond) {
+      selectedCondition = cond;
+      document.querySelectorAll('.cond-btn').forEach((btn) => {
+        if (btn.getAttribute('data-cond') === cond) {
+          btn.className = 'cond-btn px-3 py-1.5 rounded-full text-xs font-bold bg-terracotta text-white shadow-xs transition';
+        } else {
+          btn.className = 'cond-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-sandCard text-warmText border border-sandBorder hover:bg-sandHover transition';
+        }
       });
-
-      saveUserData(currentUser, data);
-      input.value = '';
-      renderWeightSection();
-      showToast('현재 체중이 기록되었습니다.');
     }
 
-    function deleteWeightLog(logId) {
+    function saveWeightAndActivity(e) {
+      e.preventDefault();
       if (!currentUser) return;
+
+      const date = document.getElementById('weightRecordDateInput').value || getTodayDateStr();
+      const weightInput = document.getElementById('inputWeightKg');
+      const kmInput = document.getElementById('inputWalkKm');
+      const stepsInput = document.getElementById('inputWalkSteps');
+
       const data = loadUserData(currentUser);
-      data.weight.logs = data.weight.logs.filter((item) => item.id !== logId);
-      saveUserData(currentUser, data);
-      renderWeightSection();
-      showToast('체중 기록이 삭제되었습니다.');
-    }
+      const fallbackWeight = getLatestWeight(data);
+      const weightVal = weightInput.value ? Number(weightInput.value) : fallbackWeight;
 
-    function renderWeightMiniChart(logs, targetWeight) {
-      const container = document.getElementById('weightChartContainer');
-      const rangeLabel = document.getElementById('weightChartRange');
-
-      if (!logs || logs.length === 0) {
-        rangeLabel.textContent = '기록을 추가하면 그래프가 표시됩니다';
-        container.innerHTML = `<p class="text-xs text-mutedText">아직 기록된 체중 데이터가 없습니다.</p>`;
+      if (!weightVal || weightVal < 25 || weightVal > 250) {
+        showToast('몸무게(kg)를 입력해주세요.');
         return;
       }
 
-      const recent = logs.slice(-7);
-      const weights = recent.map((l) => Number(l.weight));
-      if (targetWeight !== null) {
-        weights.push(Number(targetWeight));
+      const walkKm = Number(kmInput.value || 0);
+      const walkSteps = Number(stepsInput.value || Math.round((walkKm * 1000) / 0.72));
+      // 걷기 소모 칼로리 추정: 체중(kg) * 거리(km) * 0.75 kcal
+      const walkKcal = Math.round(weightVal * walkKm * 0.75);
+
+      // 동일 날짜 기존 기록이 있으면 덮어쓰기, 없으면 새로 추가
+      const existingIdx = data.records.findIndex((r) => r.date === date);
+      const recordObj = {
+        id: existingIdx >= 0 ? data.records[existingIdx].id : 'rec_' + Date.now(),
+        date,
+        weight: Number(weightVal.toFixed(1)),
+        walkKm: Number(walkKm.toFixed(1)),
+        walkSteps,
+        walkKcal,
+        condition: selectedCondition,
+      };
+
+      if (existingIdx >= 0) {
+        data.records[existingIdx] = recordObj;
+      } else {
+        data.records.push(recordObj);
       }
+
+      saveUserData(currentUser, data);
+      weightInput.value = '';
+      kmInput.value = '';
+      stepsInput.value = '';
+      renderTab2();
+      showToast(`${date} 체중(${recordObj.weight}kg) 및 걷기 활동량이 저장되었습니다.`);
+    }
+
+    function deleteWeightRecord(recId) {
+      if (!currentUser) return;
+      const data = loadUserData(currentUser);
+      data.records = data.records.filter((r) => r.id !== recId);
+      saveUserData(currentUser, data);
+      renderTab2();
+      showToast('기록이 삭제되었습니다.');
+    }
+
+    function renderWeightTrendChart(data) {
+      const container = document.getElementById('weightChartContainer');
+      const rangeLabel = document.getElementById('weightChartRangeLabel');
+
+      const sorted = [...data.records].sort((a, b) => a.date.localeCompare(b.date)).slice(-10);
+      if (sorted.length === 0) {
+        rangeLabel.textContent = '데이터 대기 중';
+        container.innerHTML = `<p class="text-xs text-mutedText">체중을 기록하면 변화 추이 그래프가 표시됩니다.</p>`;
+        return;
+      }
+
+      const weights = sorted.map((r) => Number(r.weight));
+      if (data.goal.targetWeight) weights.push(Number(data.goal.targetWeight));
 
       const minW = Math.min(...weights);
       const maxW = Math.max(...weights);
@@ -1098,115 +1909,258 @@
       const chartMin = minW - pad;
       const chartMax = maxW + pad;
 
-      rangeLabel.textContent = `${minW.toFixed(1)}kg ~ ${maxW.toFixed(1)}kg`;
+      rangeLabel.textContent = `최저 ${minW.toFixed(1)}kg · 최고 ${maxW.toFixed(1)}kg`;
 
-      const width = 560;
-      const height = 140;
-      const padLeft = 36;
-      const padRight = 24;
-      const padTop = 22;
-      const padBottom = 26;
-      const plotW = width - padLeft - padRight;
-      const plotH = height - padTop - padBottom;
+      const W = 680;
+      const H = 165;
+      const pL = 40;
+      const pR = 28;
+      const pT = 24;
+      const pB = 28;
+      const plotW = W - pL - pR;
+      const plotH = H - pT - pB;
 
-      const getY = (w) => {
-        if (chartMax === chartMin) return padTop + plotH / 2;
-        return padTop + plotH - ((w - chartMin) / (chartMax - chartMin)) * plotH;
-      };
+      const getY = (w) => (chartMax === chartMin ? pT + plotH / 2 : pT + plotH - ((w - chartMin) / (chartMax - chartMin)) * plotH);
 
-      const points = recent.map((item, idx) => {
-        const x =
-          recent.length === 1
-            ? padLeft + plotW / 2
-            : padLeft + (idx / (recent.length - 1)) * plotW;
-        const y = getY(Number(item.weight));
-        return { x, y, weight: Number(item.weight), label: item.dateStr.split(' ')[0] };
-      });
+      const pts = sorted.map((r, i) => ({
+        x: sorted.length === 1 ? pL + plotW / 2 : pL + (i / (sorted.length - 1)) * plotW,
+        y: getY(Number(r.weight)),
+        w: Number(r.weight),
+        label: r.date.slice(5),
+      }));
 
-      const polylinePoints = points.map((p) => `${p.x},${p.y}`).join(' ');
-
-      let targetLineSvg = '';
-      if (targetWeight !== null) {
-        const ty = getY(Number(targetWeight));
-        targetLineSvg = `
-          <line x1="${padLeft}" y1="${ty}" x2="${width - padRight}" y2="${ty}" stroke="#10B981" stroke-width="1.5" stroke-dasharray="4 4" />
-          <text x="${width - padRight}" y="${ty - 5}" text-anchor="end" fill="#059669" font-size="10" font-weight="600">목표 ${Number(targetWeight).toFixed(1)}kg</text>
+      let targetSvg = '';
+      if (data.goal.targetWeight) {
+        const ty = getY(Number(data.goal.targetWeight));
+        targetSvg = `
+          <line x1="${pL}" y1="${ty}" x2="${W - pR}" y2="${ty}" stroke="#059669" stroke-width="1.5" stroke-dasharray="5 4" />
+          <text x="${W - pR}" y="${ty - 5}" text-anchor="end" fill="#059669" font-size="10" font-weight="700">목표 ${Number(data.goal.targetWeight).toFixed(1)}kg</text>
         `;
       }
 
-      const circlesAndLabels = points
+      const linePath = pts.map((p) => `${p.x},${p.y}`).join(' ');
+      const nodesSvg = pts
         .map(
           (p) => `
-          <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#B85A1E" stroke="#FFFFFF" stroke-width="2" />
-          <text x="${p.x}" y="${p.y - 9}" text-anchor="middle" fill="#2D2118" font-size="11" font-weight="700">${p.weight.toFixed(1)}</text>
-          <text x="${p.x}" y="${height - 6}" text-anchor="middle" fill="#756556" font-size="10">${p.label}</text>
+          <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#B85D19" stroke="#FFFDF9" stroke-width="2" />
+          <text x="${p.x}" y="${p.y - 9}" text-anchor="middle" fill="#2D2118" font-size="11" font-weight="700">${p.w.toFixed(1)}</text>
+          <text x="${p.x}" y="${H - 6}" text-anchor="middle" fill="#786859" font-size="10">${p.label}</text>
         `
         )
         .join('');
 
       container.innerHTML = `
-        <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
-          ${targetLineSvg}
-          ${points.length > 1 ? `<polyline fill="none" stroke="#B85A1E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePoints}" />` : ''}
-          ${circlesAndLabels}
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-full overflow-visible">
+          ${targetSvg}
+          ${pts.length > 1 ? `<polyline fill="none" stroke="#B85D19" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${linePath}" />` : ''}
+          ${nodesSvg}
         </svg>
       `;
     }
 
-    function renderWeightLogList(logs) {
-      const listEl = document.getElementById('weightLogList');
-      if (!logs || logs.length === 0) {
-        listEl.innerHTML = `
-          <div class="text-center py-5 bg-cream/60 rounded-2xl border border-dashed border-sandBorder">
-            <p class="text-xs text-mutedText">기록된 체중 내역이 없습니다.</p>
-          </div>
-        `;
+    function renderWeightActivityHistory(data) {
+      const list = document.getElementById('weightActivityHistoryList');
+      const sorted = [...data.records].sort((a, b) => b.date.localeCompare(a.date));
+
+      if (sorted.length === 0) {
+        list.innerHTML = `<div class="text-center py-5 bg-sandCard/40 rounded-2xl border border-dashed border-sandBorder text-xs text-mutedText">아직 저장된 체중 및 걷기 기록이 없습니다.</div>`;
         return;
       }
 
-      const reversed = logs.slice().reverse();
-      listEl.innerHTML = reversed
-        .map((item, idx) => {
-          // 직전 기록과 증감 비교
-          const prevItem = reversed[idx + 1];
-          let diffBadge = '';
-          if (prevItem) {
-            const diff = Number(item.weight) - Number(prevItem.weight);
-            if (diff > 0) {
-              diffBadge = `<span class="text-[11px] font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">+${diff.toFixed(1)}kg</span>`;
-            } else if (diff < 0) {
-              diffBadge = `<span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">${diff.toFixed(1)}kg</span>`;
-            } else {
-              diffBadge = `<span class="text-[11px] font-medium text-mutedText bg-white px-2 py-0.5 rounded-full">0.0kg</span>`;
-            }
-          }
-
-          return `
-            <div class="flex items-center justify-between bg-cream border border-sandBorder/80 rounded-2xl px-4 py-2.5">
-              <div class="flex items-center gap-3">
-                <span class="text-xs font-medium text-mutedText">${item.dateStr}</span>
-                <span class="text-sm font-bold text-warmText">${Number(item.weight).toFixed(1)} kg</span>
-                ${diffBadge}
-              </div>
-              <button
-                type="button"
-                onclick="deleteWeightLog('${item.id}')"
-                title="기록 삭제"
-                class="p-1.5 rounded-lg text-mutedText hover:text-red-600 hover:bg-white transition"
-              >
-                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M8.75 1A2.75 2.75 0 006 3.75v.443c-.795.077-1.584.176-2.365.298a.75.75 0 10.23 1.482l.149-.022.841 10.518A2.75 2.75 0 007.596 19h4.807a2.75 2.75 0 002.742-2.53l.841-10.52.149.023a.75.75 0 00.23-1.482A41.03 41.03 0 0014 4.193V3.75A2.75 2.75 0 0011.25 1h-2.5zM10 4c.84 0 1.673.025 2.5.075V3.75c0-.69-.56-1.25-1.25-1.25h-2.5c-.69 0-1.25.56-1.25 1.25v.325C8.327 4.025 9.16 4 10 4zM8.58 7.72a.75.75 0 00-1.5.06l.3 7.5a.75.75 0 101.5-.06l-.3-7.5zm4.34.06a.75.75 0 10-1.5-.06l-.3 7.5a.75.75 0 101.5.06l.3-7.5z" clip-rule="evenodd" />
-                </svg>
-              </button>
+      list.innerHTML = sorted
+        .map(
+          (r) => `
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-sandCard/60 border border-sandBorder rounded-2xl px-4 py-2.5 text-xs sm:text-sm">
+            <div class="flex items-center gap-3 flex-wrap">
+              <span class="font-semibold text-mutedText">${r.date}</span>
+              <span class="font-bold text-warmText">${Number(r.weight).toFixed(1)} kg</span>
+              <span class="px-2 py-0.5 rounded-full bg-white border border-sandBorder text-[11px] font-medium text-warmText">
+                🚶 ${Number(r.walkKm).toFixed(1)}km (${Number(r.walkSteps).toLocaleString()}보 · -${r.walkKcal}kcal)
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-terracotta/10 text-terracotta text-[11px] font-semibold">
+                ${r.condition || '정상'}
+              </span>
             </div>
-          `;
-        })
+            <button type="button" onclick="deleteWeightRecord('${r.id}')" class="p-1 text-mutedText hover:text-red-600 transition" title="삭제">✕</button>
+          </div>
+        `
+        )
         .join('');
     }
 
-    // XSS 방지용 이스케이프 함수
+    // =========================================================================
+    // 10. TAB 3: 주간 · 월간 식단 캘린더 (좌측 월간 달력 + 우측 주간 식단 상세)
+    // =========================================================================
+    function renderTab3() {
+      const data = loadUserData(currentUser);
+
+      // 날짜별 섭취 칼로리 합산 맵 생성
+      const kcalByDate = {};
+      const mealsByDate = {};
+      data.diet.meals.forEach((m) => {
+        kcalByDate[m.date] = (kcalByDate[m.date] || 0) + Number(m.calories || 0);
+        if (!mealsByDate[m.date]) mealsByDate[m.date] = [];
+        mealsByDate[m.date].push(m);
+      });
+
+      const achievedSet = new Set(data.fasting.achievedDates || []);
+
+      // 1) 좌측 월간 달력 렌더링
+      document.getElementById('calendarMonthTitle').textContent = `${calendarViewYear}년 ${calendarViewMonth + 1}월`;
+      const grid = document.getElementById('monthlyCalendarGrid');
+
+      const firstDayOfMonth = new Date(calendarViewYear, calendarViewMonth, 1).getDay(); // 0(일)~6(토)
+      const daysInMonth = new Date(calendarViewYear, calendarViewMonth + 1, 0).getDate();
+
+      // 선택된 주간(월~일) 날짜 집합
+      const selectedWeekDates = new Set();
+      for (let i = 0; i < 7; i++) {
+        selectedWeekDates.add(addDaysToDateStr(selectedWeekMonday, i));
+      }
+
+      const todayStr = getTodayDateStr();
+      let cellsHtml = '';
+
+      // 첫 주 앞쪽 빈 칸
+      for (let empty = 0; empty < firstDayOfMonth; empty++) {
+        cellsHtml += `<div class="h-14 sm:h-16 rounded-2xl"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dStr = `${calendarViewYear}-${String(calendarViewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const isSelectedWeek = selectedWeekDates.has(dStr);
+        const isToday = dStr === todayStr;
+        const dayKcal = kcalByDate[dStr] || 0;
+        const isFastingDone = achievedSet.has(dStr);
+
+        const baseBg = isSelectedWeek
+          ? 'bg-goldHighlight border-goldBorder shadow-xs'
+          : 'bg-sandCard/75 hover:bg-sandHover border-sandBorder/60';
+
+        cellsHtml += `
+          <button
+            type="button"
+            onclick="selectCalendarDate('${dStr}')"
+            class="h-14 sm:h-16 rounded-2xl border ${baseBg} p-1.5 flex flex-col items-center justify-between transition active:scale-95 relative"
+          >
+            <div class="w-full flex items-center justify-center relative">
+              <span class="text-xs font-bold ${isToday ? 'underline decoration-2 text-terracotta' : 'text-warmText'}">${day}</span>
+              ${isFastingDone ? `<span class="w-2 h-2 rounded-full bg-emerald-600 absolute right-0.5 top-0.5" title="단식 목표 달성"></span>` : ''}
+            </div>
+            <span class="text-[10px] sm:text-[11px] font-semibold ${dayKcal > 0 ? 'text-terracotta' : 'text-mutedText'} truncate max-w-full">
+              ${dayKcal > 0 ? dayKcal.toLocaleString() : '-'}
+            </span>
+          </button>
+        `;
+      }
+
+      grid.innerHTML = cellsHtml;
+
+      // 2) 우측 주간 식단 상세 렌더링 (월 ~ 일)
+      const weekEndSunday = addDaysToDateStr(selectedWeekMonday, 6);
+      document.getElementById('weeklyRangeTitle').textContent = `${selectedWeekMonday.slice(5)} ~ ${weekEndSunday.slice(5)} 주간 식단`;
+
+      const dayNames = ['월', '화', '수', '목', '금', '토', '일'];
+      let weeklyTotalKcal = 0;
+      let recordedDaysCount = 0;
+      let weekCardsHtml = '';
+
+      for (let i = 0; i < 7; i++) {
+        const dStr = addDaysToDateStr(selectedWeekMonday, i);
+        const dMeals = mealsByDate[dStr] || [];
+        const dKcal = kcalByDate[dStr] || 0;
+        if (dKcal > 0) {
+          weeklyTotalKcal += dKcal;
+          recordedDaysCount++;
+        }
+
+        const mealSummaryText =
+          dMeals.length === 0
+            ? `<span class="text-xs text-mutedText">기록된 식단 없음</span>`
+            : `<div class="flex flex-wrap gap-1.5 mt-1">
+                ${dMeals
+                  .map(
+                    (m) => `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-sandBorder text-[11px] text-warmText">
+                      <strong class="text-terracotta">${m.category}</strong> ${escapeHtml(m.name)} (${m.calories})
+                    </span>
+                  `
+                  )
+                  .join('')}
+              </div>`;
+
+        weekCardsHtml += `
+          <div class="bg-sandCard/75 border border-sandBorder rounded-2xl px-4 py-3 flex items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs sm:text-sm font-bold text-warmText">${dStr.slice(5)} (${dayNames[i]})</span>
+                ${achievedSet.has(dStr) ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">● 단식달성</span>` : ''}
+              </div>
+              <div class="mt-1">${mealSummaryText}</div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="text-xs sm:text-sm font-bold text-terracotta tabular-nums">${dKcal.toLocaleString()} kcal</span>
+              <button
+                type="button"
+                onclick="editMealForDate('${dStr}')"
+                class="text-xs font-semibold text-warmText hover:text-terracotta underline underline-offset-2"
+              >
+                수정
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      const avgKcal = recordedDaysCount > 0 ? Math.round(weeklyTotalKcal / recordedDaysCount) : 0;
+      document.getElementById('weeklySummarySubtitle').textContent = `주간 누적 ${weeklyTotalKcal.toLocaleString()} kcal · 기록일 평균 ${avgKcal.toLocaleString()} kcal`;
+      document.getElementById('weeklyMealsListContainer').innerHTML = weekCardsHtml;
+    }
+
+    function changeCalendarMonth(delta) {
+      calendarViewMonth += delta;
+      if (calendarViewMonth < 0) {
+        calendarViewMonth = 11;
+        calendarViewYear--;
+      } else if (calendarViewMonth > 11) {
+        calendarViewMonth = 0;
+        calendarViewYear++;
+      }
+      renderTab3();
+    }
+
+    function selectCalendarDate(dateStr) {
+      selectedWeekMonday = getMondayOfDate(dateStr);
+      renderTab3();
+    }
+
+    function changeSelectedWeek(weekDelta) {
+      selectedWeekMonday = addDaysToDateStr(selectedWeekMonday, weekDelta * 7);
+      const monDate = parseDateStr(selectedWeekMonday);
+      calendarViewYear = monDate.getFullYear();
+      calendarViewMonth = monDate.getMonth();
+      renderTab3();
+    }
+
+    function jumpToCurrentWeek() {
+      const today = getTodayDateStr();
+      const tDate = parseDateStr(today);
+      calendarViewYear = tDate.getFullYear();
+      calendarViewMonth = tDate.getMonth();
+      selectedWeekMonday = getMondayOfDate(today);
+      renderTab3();
+    }
+
+    // 탭 3 우측 주간 식단에서 '수정' 버튼 클릭 시 탭 1의 해당 날짜로 즉시 이동
+    function editMealForDate(dateStr) {
+      activeDietDate = dateStr;
+      switchTab('tab1');
+      showToast(`${dateStr} 식단 편집 화면으로 이동했습니다.`);
+    }
+
+    // XSS 방지용 HTML 이스케이프
     function escapeHtml(str) {
-      return str
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1214,13 +2168,10 @@
         .replace(/'/g, '&#039;');
     }
 
-    // ==========================================
-    // 9. 앱 초기화
-    // ==========================================
+    // =========================================================================
+    // 11. 앱 초기화
+    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('todayDateLabel').textContent = getFormattedKoreanDate();
-
-      // 마지막 선택 사용자 복원 (첫 접속 시에는 null이므로 '사용자 선택' 잠금 모드로 시작)
       const savedUser = localStorage.getItem(STORAGE_KEY_ACTIVE_USER);
       if (savedUser && FAMILY_USERS.includes(savedUser)) {
         currentUser = savedUser;
@@ -1230,7 +2181,7 @@
 
       renderUserSelector();
       if (currentUser) {
-        renderAllDashboardSections();
+        switchTab('tab1');
       }
     });
   </script>
